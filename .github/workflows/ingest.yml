@@ -1,4 +1,6 @@
 name: Weekly briefing
+# Scheduled workflows run from the default branch, so this file must be on main.
+# The job checks out `preview`, commits the briefing there, then publishes data-only changes to main.
 
 on:
   schedule:
@@ -7,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: briefing
@@ -18,6 +21,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: preview
+          fetch-depth: 0   # full history, so publish-data.sh can compare preview with main
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -28,12 +34,22 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODEL: ${{ vars.MODEL }}
-      - name: Commit if changed
+      - name: Commit the briefing to preview
         run: |
-          git config user.name "briefing-bot"
-          git config user.email "briefing-bot@users.noreply.github.com"
+          # Commit as the repo owner: Vercel's Hobby plan deploys only commits authored by the account owner
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
           git add data/
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Briefing $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
-          git push
+          # preview may have moved while this run was working; replay the briefing commit on top
+          for i in 1 2 3; do
+            git pull --rebase origin preview && git push origin HEAD:preview && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Publish the briefing to the live site (main), when preview has no code changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: scripts/publish-data.sh
