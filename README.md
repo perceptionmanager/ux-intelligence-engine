@@ -18,6 +18,7 @@ data/archive/              Dated copy of every successful run
 scripts/feeds.json         Publications to read — edit freely
 scripts/ingest.mjs         Pipeline: fetch → group → synthesize → validate → write
 .github/workflows/ingest.yml  Runs Mondays 12:00 UTC, plus a manual button
+scripts/publish-data.sh    After the run commits to preview: fast-forwards main when only data/ changed
 vercel.json                No-cache header on data/ so new runs show immediately; short cache on css/js, 7 days on images
 ```
 
