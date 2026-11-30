@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-23T23:29:37.322Z",
+  "generatedAt": "2026-11-30T21:15:27.759Z",
   "model": "claude-sonnet-5-5",
   "lookbackDays": 14,
-  "articlesScanned": 58,
+  "articlesScanned": 54,
   "feeds": [
     {
       "name": "NN/g",
       "site": "https://www.nngroup.com",
       "ok": true,
-      "articles": 6
+      "articles": 5
     },
     {
       "name": "UX Tigers (Jakob Nielsen)",
       "site": "https://www.uxtigers.com",
       "ok": true,
-      "articles": 6
+      "articles": 7
     },
     {
       "name": "Smashing Magazine",
@@ -45,7 +45,7 @@
       "name": "Product Talk",
       "site": "https://www.producttalk.org",
       "ok": true,
-      "articles": 6
+      "articles": 5
     },
     {
       "name": "SVPG",
@@ -57,13 +57,13 @@
       "name": "MeasuringU",
       "site": "https://measuringu.com",
       "ok": true,
-      "articles": 2
+      "articles": 1
     },
     {
       "name": "Rosenfeld Media",
       "site": "https://rosenfeldmedia.com",
       "ok": true,
-      "articles": 2
+      "articles": 1
     },
     {
       "name": "UXmatters",
@@ -75,13 +75,13 @@
       "name": "Brad Frost",
       "site": "https://bradfrost.com",
       "ok": true,
-      "articles": 4
+      "articles": 5
     },
     {
       "name": "Figma Blog",
       "site": "https://www.figma.com/blog",
       "ok": true,
-      "articles": 5
+      "articles": 3
     },
     {
       "name": "UX Planet",
@@ -98,133 +98,126 @@
   ],
   "briefings": [
     {
-      "id": "discovery-mwtwe9m2",
+      "id": "discovery-mx3rop73",
       "category": "discovery",
       "categoryLabel": "Product discovery",
-      "title": "AI in user research: real participants versus synthetic ones",
-      "dek": "Teams must decide which research roles AI can take over, and whether it can replace the people being studied.",
-      "scenario": "A research team at a large retailer has a tight budget and a backlog of studies. A manager proposes using AI to run and code interviews with real customers, and also using simulated users to skip recruitment.",
+      "title": "AI needs human synthesis before it designs",
+      "dek": "Teams must decide how much of moderation and design direction to hand to AI, and where human analysis has to come first.",
+      "scenario": "A product team at a large retailer wants to run dozens of AI-moderated interviews and feed the transcripts straight into a design generator to save weeks. Before they commit, the research lead has to decide what the AI may handle alone and what people must check or write up first.",
       "relation": "emphasis",
       "positions": [
         {
-          "label": "AI works the real data",
-          "summary": "AI can run interviews, code every open-ended answer and count themes, which makes free-form questions affordable at scale. Whether an AI moderator catches as much as a human is hard to verify, because nobody sees what was missed.",
+          "label": "Synthesize before generating",
+          "summary": "NN/g found that AI produced better designs when it was given synthesized findings and recommendations than when it got only raw user comments. Human analysis is therefore the step that makes AI design output useful.",
           "outlets": [
-            "UX Tigers (Jakob Nielsen)",
+            "NN/g"
+          ]
+        },
+        {
+          "label": "Measure what moderators miss",
+          "summary": "MeasuringU points out that participant time is scarce, and that it is hard to tell what a moderator, human or AI, failed to uncover. It offers an early attempt at measuring this, so moderation quality can be checked instead of assumed.",
+          "outlets": [
             "MeasuringU"
           ]
-        },
-        {
-          "label": "Synthetic users fall short",
-          "summary": "Simulated participants promise results faster and cheaper than recruiting, but the evidence cited here says they still cannot replace real people. One exception is pilot testing, where they can be useful.",
-          "outlets": [
-            "MeasuringU",
-            "UX Tigers (Jakob Nielsen)"
-          ]
         }
       ],
-      "context": "Recruitment is among the costliest and slowest parts of a research budget, so the pull toward AI is strong. The sources separate two uses: AI handling the work of moderating and analysis with real participants, and AI replacing the participants themselves. They treat these differently. A comparison of AI and human moderators is only a first attempt at measurement.",
+      "context": "AI now appears at both ends of the research workflow: running sessions and turning the resulting data into design ideas. Both articles treat quality as something to test, not take on faith. They look at different stages, so they complement each other more than they conflict.",
       "steps": [
         {
-          "label": "Split the question",
-          "text": "Decide separately whether AI is doing moderation or analysis, or standing in for the participant, since the evidence differs for each."
+          "label": "Audit moderation coverage",
+          "text": "Compare what AI and human moderators surface from comparable sessions, so you know which facts the AI tends to miss."
         },
         {
-          "label": "Audit moderator gaps",
-          "text": "Run AI and human moderators on comparable sessions and compare which facts each surfaced before trusting the AI alone."
+          "label": "Synthesize first",
+          "text": "Have researchers turn raw comments into findings and recommendations before any AI design generation starts."
         },
         {
-          "label": "Limit synthetic users",
-          "text": "Use simulated participants only for low-risk work such as piloting a study, and keep real participants for findings that drive decisions."
+          "label": "Review against evidence",
+          "text": "Check AI-generated designs against the original session material before they shape the roadmap."
         }
       ],
-      "caveat": "The excerpts are short and mostly summaries, so they don't show the methods or the full results behind the moderator comparison or the synthetic-user findings.",
+      "caveat": "The excerpt from MeasuringU does not report whether AI and human moderators found the same facts, and the NN/g excerpt does not say how design quality was judged, so neither settles how far AI can be trusted alone.",
       "sources": [
         {
-          "outlet": "UX Tigers (Jakob Nielsen)",
-          "title": "Closed vs. Open Questions in User Research: AI Makes Free-Form Answers Cheap to Count",
-          "url": "https://www.uxtigers.com/post/open-closed-questions",
-          "date": "2026-11-11"
+          "outlet": "NN/g",
+          "title": "Can AI Generate Good Designs from Raw User Data?",
+          "url": "https://www.nngroup.com/articles/raw-data-vs-synthesized-data/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+          "date": "2026-11-20"
         },
         {
           "outlet": "MeasuringU",
           "title": "Do AI and Human Moderators Uncover the Same Facts?",
           "url": "https://measuringu.com/do-ai-and-human-moderators-uncover-the-same-facts/?utm_source=rss&utm_medium=rss&utm_campaign=do-ai-and-human-moderators-uncover-the-same-facts",
           "date": "2026-11-17"
-        },
-        {
-          "outlet": "MeasuringU",
-          "title": "Pew Research Finds the Same Problem We Did with Digital Twins",
-          "url": "https://measuringu.com/pew-research-finds-the-same-problem-we-did-with-digital-twins/?utm_source=rss&utm_medium=rss&utm_campaign=pew-research-finds-the-same-problem-we-did-with-digital-twins",
-          "date": "2026-11-10"
-        },
-        {
-          "outlet": "UX Tigers (Jakob Nielsen)",
-          "title": "UX Roundup: No More Web | Social Knowledge Work | Auto-Logout | Agents in the Field | Agentic Training Video | Unused Research | Synthetic Users | Onboarding | AI Restraint",
-          "url": "https://www.uxtigers.com/post/ux-roundup-20261113",
-          "date": "2026-11-13"
         }
       ]
     },
     {
-      "id": "tooling-mwtwe93l",
-      "category": "tooling",
-      "categoryLabel": "Tooling and AI",
-      "title": "When the prototype arrives before the requirements",
-      "dek": "Teams must decide whether a working build now serves as the spec, or whether a structured context document still has to come first.",
-      "scenario": "A designer at a large company builds a working version of a feature between meetings, days before the scheduled requirements review. The team now has to choose between treating that build as the reference and sending it back through the planned write-up and sign-off.",
-      "relation": "disagree",
+      "id": "leadership-mx3ronrm",
+      "category": "leadership",
+      "categoryLabel": "Design leadership",
+      "title": "What designers own once AI does the execution",
+      "dek": "Teams must decide whether to invest in judgment and alignment skills, in taste and intuition, or in both, as AI absorbs production work.",
+      "scenario": "A product org at a large company finds that AI tools now produce screens and specs faster than its designers and PMs can review them. Leadership asks which roles and skills to keep investing in, and whether junior hires still make sense.",
+      "relation": "emphasis",
       "positions": [
         {
-          "label": "The build is the spec",
-          "summary": "When a working version takes an afternoon, the prototype can come first and the written requirements can follow from it. Designers who work in code also remove handoffs, because more of what they design is what ships.",
+          "label": "Own the decisions and alignment",
+          "summary": "Nielsen argues AI will take over any UX task whose result can be checked, which leaves people to decide what is worth doing and to keep the team aligned. The interface essay agrees that the lasting job is solving problems, since agents may soon be the ones using what designers make.",
+          "outlets": [
+            "UX Tigers (Jakob Nielsen)",
+            "UX Collective"
+          ]
+        },
+        {
+          "label": "Build taste and instinct",
+          "summary": "The intuition essay treats gut feeling and taste as real forms of knowing that are being quantified, and it worries that AI and people are now learning from each other without anyone checking the loop. The Lenny's interview describes an artist-like advantage for PMs and sees junior people as a strength in this period.",
           "outlets": [
             "UX Collective",
-            "Rosenfeld Media"
-          ]
-        },
-        {
-          "label": "Gather context before building",
-          "summary": "A shared workspace that collects diagrams, designs, and technical decisions, with an AI agent working from it, still turns scattered context into a plan. In this view the plan is what makes implementation easy.",
-          "outlets": [
-            "Figma Blog"
+            "Lenny's Newsletter"
           ]
         }
       ],
-      "context": "AI tools have cut the cost of producing working software, so the old order of requirements, sign-off, then build is under pressure. Design-engineering hybrids, once rare, are becoming a more common way to work. Tool vendors are responding with products that keep a planning artifact in the loop.",
+      "context": "Generative tools now produce interface work with little designer input, and some writers expect software agents to become a main audience for design. Discussion of what stays human has gathered around two ideas: choosing direction and coordinating people, and taste or intuition. The sources differ mostly in which of these they stress.",
       "steps": [
         {
-          "label": "Audit your sequence",
-          "text": "Check where in your current process a working prototype already appears before requirements are signed off, and whether anyone is treating it as the reference."
+          "label": "Sort work by checkability",
+          "text": "List your team's tasks and mark which have results that can be verified cheaply, since those are the first to be automated."
         },
         {
-          "label": "Name the source of truth",
-          "text": "Decide explicitly whether the build, a spec document, or a combined context space is authoritative, so engineers and designers are not working from competing artifacts."
+          "label": "Practice choosing direction",
+          "text": "Give designers and PMs explicit ownership of what gets worked on and why, and of cross-team alignment, not only of deliverables."
         },
         {
-          "label": "Test on one feature",
-          "text": "Run a single feature with the prototype as the primary spec and compare the review effort and rework against a feature that used a written plan."
+          "label": "Train taste deliberately",
+          "text": "Create regular critique and review habits that build judgment, and include junior people in them rather than assuming AI replaces that learning."
         }
       ],
-      "caveat": "The excerpts are short and come from an essay, a book promotion, and a tool vendor's blog, so none of them shows evidence on quality, rework, or how teams handle edge cases and accountability without a written spec.",
+      "caveat": "These are short excerpts and an interview teaser, so they don't show how taste is actually built, how junior roles should change, or whether the forecast about checkable tasks holds in practice.",
       "sources": [
         {
+          "outlet": "UX Tigers (Jakob Nielsen)",
+          "title": "What UX Tasks Will AI Be Able to Do, and When?",
+          "url": "https://www.uxtigers.com/post/ai-ux-progress-rate",
+          "date": "2026-11-25"
+        },
+        {
           "outlet": "UX Collective",
-          "title": "Prototypes have always been the most effective specification-especially with AI",
-          "url": "https://uxdesign.cc/prototypes-have-always-been-the-most-effective-specification-10162107b2ee?source=rss----138adf9c44c---4",
+          "title": "The end of the interface is the beginning of design",
+          "url": "https://uxdesign.cc/the-end-of-the-interface-is-the-beginning-of-design-69752781d066?source=rss----138adf9c44c---4",
+          "date": "2026-11-28"
+        },
+        {
+          "outlet": "UX Collective",
+          "title": "Machines are trying to get gut feelings while you’re telling me to ignore mine",
+          "url": "https://uxdesign.cc/machines-are-trying-to-get-gut-feelings-while-youre-telling-me-to-ignore-mine-17095e56f22d?source=rss----138adf9c44c---4",
+          "date": "2026-11-26"
+        },
+        {
+          "outlet": "Lenny's Newsletter",
+          "title": "First principles: What it takes to be a great product manager in the AI era | Sherif Mansour",
+          "url": "https://www.lennysnewsletter.com/p/first-principles-what-it-takes-to",
           "date": "2026-11-22"
-        },
-        {
-          "outlet": "Rosenfeld Media",
-          "title": "Design what gets shipped with David Eisner’s new book, Product Design Engineering",
-          "url": "https://rosenfeldmedia.com/design-what-gets-shipped-with-david-eisners-new-book/",
-          "date": "2026-11-20"
-        },
-        {
-          "outlet": "Figma Blog",
-          "title": "Workflow lab: Turning context into a plan with Specs and the Figma agent",
-          "url": "https://www.figma.com/blog/workflow-lab-specs-and-the-figma-agent/",
-          "date": "2026-11-20"
         }
       ]
     }
