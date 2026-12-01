@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-30T21:15:27.759Z",
+  "generatedAt": "2026-12-01T01:17:05.168Z",
   "model": "claude-sonnet-5-5",
   "lookbackDays": 14,
   "articlesScanned": 54,
@@ -98,45 +98,45 @@
   ],
   "briefings": [
     {
-      "id": "discovery-mx3rop73",
+      "id": "discovery-mx40bcvb",
       "category": "discovery",
       "categoryLabel": "Product discovery",
-      "title": "AI needs human synthesis before it designs",
-      "dek": "Teams must decide how much of moderation and design direction to hand to AI, and where human analysis has to come first.",
-      "scenario": "A product team at a large retailer wants to run dozens of AI-moderated interviews and feed the transcripts straight into a design generator to save weeks. Before they commit, the research lead has to decide what the AI may handle alone and what people must check or write up first.",
+      "title": "AI in research: moderate, but synthesize by hand",
+      "dek": "Teams must decide how far to hand moderation and design generation to AI, and where human synthesis has to stay in the loop.",
+      "scenario": "A product team at a large retailer wants an AI moderator to run dozens of interviews, then plans to feed the raw comments straight into a tool that drafts new screens. A researcher worries they won't be able to tell what the AI moderator failed to ask, or whether the drafted designs reflect the real problems.",
       "relation": "emphasis",
       "positions": [
         {
           "label": "Synthesize before generating",
-          "summary": "NN/g found that AI produced better designs when it was given synthesized findings and recommendations than when it got only raw user comments. Human analysis is therefore the step that makes AI design output useful.",
+          "summary": "Designs from AI were better when it was given synthesized findings and recommendations than when it got only raw user comments. The analysis step still needs human judgment before the AI produces design output.",
           "outlets": [
             "NN/g"
           ]
         },
         {
           "label": "Measure what moderators miss",
-          "summary": "MeasuringU points out that participant time is scarce, and that it is hard to tell what a moderator, human or AI, failed to uncover. It offers an early attempt at measuring this, so moderation quality can be checked instead of assumed.",
+          "summary": "Participant time is scarce, so it matters whether a moderator, human or AI, got everything useful from a session. Missed topics are hard to spot, which makes moderator quality hard to measure. The authors offer a first attempt at doing so.",
           "outlets": [
             "MeasuringU"
           ]
         }
       ],
-      "context": "AI now appears at both ends of the research workflow: running sessions and turning the resulting data into design ideas. Both articles treat quality as something to test, not take on faith. They look at different stages, so they complement each other more than they conflict.",
+      "context": "The two pieces cover different stages of one pipeline: collecting data in sessions, and turning that data into design. Both point to a gap in checking AI's work. Nobody can easily see what a moderator never asked, and AI output depends on how well its input was prepared.",
       "steps": [
         {
-          "label": "Audit moderation coverage",
-          "text": "Compare what AI and human moderators surface from comparable sessions, so you know which facts the AI tends to miss."
+          "label": "Audit coverage",
+          "text": "Run a human-moderated and an AI-moderated session on the same task and compare which facts each one surfaced."
         },
         {
           "label": "Synthesize first",
-          "text": "Have researchers turn raw comments into findings and recommendations before any AI design generation starts."
+          "text": "Have researchers distill findings and recommendations before any design generation, rather than passing transcripts straight to the tool."
         },
         {
-          "label": "Review against evidence",
-          "text": "Check AI-generated designs against the original session material before they shape the roadmap."
+          "label": "Review the output",
+          "text": "Have a researcher check AI-generated designs against the synthesized findings before they reach the roadmap."
         }
       ],
-      "caveat": "The excerpt from MeasuringU does not report whether AI and human moderators found the same facts, and the NN/g excerpt does not say how design quality was judged, so neither settles how far AI can be trusted alone.",
+      "caveat": "The excerpt for the moderator comparison doesn't report its results, so whether AI moderators match human ones is not settled here, and neither excerpt describes study methods in detail.",
       "sources": [
         {
           "outlet": "NN/g",
@@ -153,53 +153,57 @@
       ]
     },
     {
-      "id": "leadership-mx3ronrm",
+      "id": "leadership-mx40be6w",
       "category": "leadership",
       "categoryLabel": "Design leadership",
-      "title": "What designers own once AI does the execution",
-      "dek": "Teams must decide whether to invest in judgment and alignment skills, in taste and intuition, or in both, as AI absorbs production work.",
-      "scenario": "A product org at a large company finds that AI tools now produce screens and specs faster than its designers and PMs can review them. Leadership asks which roles and skills to keep investing in, and whether junior hires still make sense.",
+      "title": "Designers after execution: judge, or build?",
+      "dek": "As AI takes over production work, teams must decide whether to point designers toward pure judgment and alignment, or toward owning more of what ships.",
+      "scenario": "A design org at a large company is planning next year's hiring while its prototyping and UI production work is increasingly done by AI tools. Leadership is split between hiring fewer, more senior decision-makers and retraining designers to work in code alongside engineers.",
       "relation": "emphasis",
       "positions": [
         {
-          "label": "Own the decisions and alignment",
-          "summary": "Nielsen argues AI will take over any UX task whose result can be checked, which leaves people to decide what is worth doing and to keep the team aligned. The interface essay agrees that the lasting job is solving problems, since agents may soon be the ones using what designers make.",
+          "label": "Judgment and alignment remain",
+          "summary": "Nielsen argues AI improves fastest on tasks whose results are cheap to check, and that harder-to-check work follows later. He expects that by 2030 humans will be left deciding what is worth doing and getting the team aligned.",
           "outlets": [
-            "UX Tigers (Jakob Nielsen)",
-            "UX Collective"
+            "UX Tigers (Jakob Nielsen)"
           ]
         },
         {
-          "label": "Build taste and instinct",
-          "summary": "The intuition essay treats gut feeling and taste as real forms of knowing that are being quantified, and it worries that AI and people are now learning from each other without anyone checking the loop. The Lenny's interview describes an artist-like advantage for PMs and sees junior people as a strength in this period.",
+          "label": "Designers who build",
+          "summary": "Eisner's book presents design engineering as a model AI is making mainstream, where designers work in code and ship more of their own work. Design judgment stays central, but fewer handoffs mean more of it reaches the finished product.",
           "outlets": [
-            "UX Collective",
-            "Lenny's Newsletter"
+            "Rosenfeld Media"
           ]
         }
       ],
-      "context": "Generative tools now produce interface work with little designer input, and some writers expect software agents to become a main audience for design. Discussion of what stays human has gathered around two ideas: choosing direction and coordinating people, and taste or intuition. The sources differ mostly in which of these they stress.",
+      "context": "Both pieces assume execution is being absorbed by AI, but they differ on where designers' value ends up: in a narrowing set of decisions, or in a wider span of making. A related essay in the set suggests agents may soon be the ones reading interfaces, and that design may return to solving problems. A companion series looks at how the work is changing the people doing it.",
       "steps": [
         {
-          "label": "Sort work by checkability",
-          "text": "List your team's tasks and mark which have results that can be verified cheaply, since those are the first to be automated."
+          "label": "Sort tasks by verifiability",
+          "text": "List your team's recurring tasks and mark which have results that can be checked cheaply, since those are the likeliest to be automated first."
         },
         {
-          "label": "Practice choosing direction",
-          "text": "Give designers and PMs explicit ownership of what gets worked on and why, and of cross-team alignment, not only of deliverables."
+          "label": "Pilot code-adjacent work",
+          "text": "Let a few designers ship small production changes directly, and note which handoffs disappear and which quality problems appear."
         },
         {
-          "label": "Train taste deliberately",
-          "text": "Create regular critique and review habits that build judgment, and include junior people in them rather than assuming AI replaces that learning."
+          "label": "Name the owned decisions",
+          "text": "Write down which decisions about what to build and for whom your designers explicitly own, and make them part of role definitions."
         }
       ],
-      "caveat": "These are short excerpts and an interview teaser, so they don't show how taste is actually built, how junior roles should change, or whether the forecast about checkable tasks holds in practice.",
+      "caveat": "These excerpts are short and mostly forward-looking, so they offer no evidence on how either path is working in real teams or what it does to hiring and career ladders.",
       "sources": [
         {
           "outlet": "UX Tigers (Jakob Nielsen)",
           "title": "What UX Tasks Will AI Be Able to Do, and When?",
           "url": "https://www.uxtigers.com/post/ai-ux-progress-rate",
           "date": "2026-11-25"
+        },
+        {
+          "outlet": "Rosenfeld Media",
+          "title": "Design what gets shipped with David Eisner’s new book, Product Design Engineering",
+          "url": "https://rosenfeldmedia.com/design-what-gets-shipped-with-david-eisners-new-book/",
+          "date": "2026-11-20"
         },
         {
           "outlet": "UX Collective",
@@ -209,15 +213,71 @@
         },
         {
           "outlet": "UX Collective",
-          "title": "Machines are trying to get gut feelings while you’re telling me to ignore mine",
-          "url": "https://uxdesign.cc/machines-are-trying-to-get-gut-feelings-while-youre-telling-me-to-ignore-mine-17095e56f22d?source=rss----138adf9c44c---4",
-          "date": "2026-11-26"
+          "title": "What working with AI is doing to us",
+          "url": "https://uxdesign.cc/what-working-with-ai-is-doing-to-us-c0df05190b66?source=rss----138adf9c44c---4",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "tooling-mx40bfgw",
+      "category": "tooling",
+      "categoryLabel": "Tooling and AI",
+      "title": "Where designers should hand work to AI",
+      "dek": "Teams must decide which design stages AI can draft and which stay under a person's direct control.",
+      "scenario": "A product team at a large retailer is told to ship faster, and one designer has started using AI for early layouts and for generating front-end code. The team lead needs to decide which stages stay human-led and which can be delegated without lowering quality.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Human-led, AI constrained",
+          "summary": "One practitioner describes building a process in which the designer directs the work and limits how much code the AI writes. Control of the process stays with the person, and AI output is held to a narrow scope.",
+          "outlets": [
+            "UX Collective"
+          ]
         },
         {
-          "outlet": "Lenny's Newsletter",
-          "title": "First principles: What it takes to be a great product manager in the AI era | Sherif Mansour",
-          "url": "https://www.lennysnewsletter.com/p/first-principles-what-it-takes-to",
-          "date": "2026-11-22"
+          "label": "AI drafts, human finishes",
+          "summary": "A trend roundup says designers use AI to sketch early options and then complete the work by hand. A solo designer's account of facing a heavy workload reports that some AI uses worked and others fell short, which suggests delegation needs testing stage by stage.",
+          "outlets": [
+            "UX Tigers (Jakob Nielsen)",
+            "UX Collective"
+          ]
+        }
+      ],
+      "context": "AI tools now sit inside common design software and can handle exploration, research support and code generation. Practitioners are moving from casual trials to settled habits. The roundup also notes that AI is merging skills that used to be separate, which blurs where design work ends and other roles begin.",
+      "steps": [
+        {
+          "label": "Map your stages",
+          "text": "List the stages of your workflow, from discovery through handoff, and mark where an error would be costly or hard to notice."
+        },
+        {
+          "label": "Delegate early options",
+          "text": "Try AI first on low-risk early exploration, such as rough sketches and alternatives, where a person will refine the result anyway."
+        },
+        {
+          "label": "Cap and review output",
+          "text": "Set limits on how much the AI produces at each step and require a human check before anything moves to the next stage."
+        }
+      ],
+      "caveat": "These excerpts are short and mostly anecdotal, so they give no evidence on quality, speed or team-level outcomes, and they say little about research or accessibility work.",
+      "sources": [
+        {
+          "outlet": "UX Collective",
+          "title": "How I cut the code Claude writes by up to 16× and 97% per coded section",
+          "url": "https://uxdesign.cc/how-i-cut-claude-tokens-by-up-to-95-in-product-design-and-improved-design-quality-d9dc7cec148f?source=rss----138adf9c44c---4",
+          "date": "2026-11-28"
+        },
+        {
+          "outlet": "UX Collective",
+          "title": "How I use AI as a solo designer",
+          "url": "https://uxdesign.cc/how-do-i-use-ai-as-a-solo-designer-956a3954614e?source=rss----138adf9c44c---4",
+          "date": "2026-11-27"
+        },
+        {
+          "outlet": "UX Tigers (Jakob Nielsen)",
+          "title": "UX Roundup: AI Findings Outdated | AI Video Progress | Content Factories | Plain Language | AI Field Research | End of Specialization | AI Sketching | Icon Labels | Rising Expectations | AI Delegation",
+          "url": "https://www.uxtigers.com/post/ux-roundup-20261130",
+          "date": "2026-11-30"
         }
       ]
     }
