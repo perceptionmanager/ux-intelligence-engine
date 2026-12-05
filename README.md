@@ -54,7 +54,7 @@ Local test without API calls: `npm ci && npm run ingest:dry` (fetches feeds only
 ## Design system
 
 The header, mobile menu, footer and animated backdrop are the design system's page shell, loaded from
-`perceptionmanager/design-system@v0.5.0` (`tokens.css`, `components.css`, `shell.css`, `shell.js`), the same files
+`perceptionmanager/design-system@v0.12.0` (`tokens.css`, `components.css`, `shell.css`, `shell.js`), the same files
 the portfolio loads. Change them in the design system and bump the version here; don't restyle them in `site.css`.
 Markup reference: the design system's `docs/shell.md`.
 
