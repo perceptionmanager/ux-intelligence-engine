@@ -1,0 +1,285 @@
+{
+  "status": "ok",
+  "generatedAt": "2026-12-08T01:26:45.958Z",
+  "model": "claude-sonnet-5-5",
+  "lookbackDays": 14,
+  "articlesScanned": 49,
+  "feeds": [
+    {
+      "name": "NN/g",
+      "site": "https://www.nngroup.com",
+      "ok": true,
+      "articles": 5
+    },
+    {
+      "name": "UX Tigers (Jakob Nielsen)",
+      "site": "https://www.uxtigers.com",
+      "ok": true,
+      "articles": 7
+    },
+    {
+      "name": "Smashing Magazine",
+      "site": "https://www.smashingmagazine.com",
+      "ok": true,
+      "articles": 2
+    },
+    {
+      "name": "UX Collective",
+      "site": "https://uxdesign.cc",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "A List Apart",
+      "site": "https://alistapart.com",
+      "ok": true,
+      "articles": 0
+    },
+    {
+      "name": "Lenny's Newsletter",
+      "site": "https://www.lennysnewsletter.com",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "Product Talk",
+      "site": "https://www.producttalk.org",
+      "ok": true,
+      "articles": 4
+    },
+    {
+      "name": "SVPG",
+      "site": "https://www.svpg.com",
+      "ok": true,
+      "articles": 0
+    },
+    {
+      "name": "MeasuringU",
+      "site": "https://measuringu.com",
+      "ok": false,
+      "articles": 0,
+      "error": "HTTP 403"
+    },
+    {
+      "name": "Rosenfeld Media",
+      "site": "https://rosenfeldmedia.com",
+      "ok": true,
+      "articles": 1
+    },
+    {
+      "name": "UXmatters",
+      "site": "https://www.uxmatters.com",
+      "ok": true,
+      "articles": 0
+    },
+    {
+      "name": "Brad Frost",
+      "site": "https://bradfrost.com",
+      "ok": true,
+      "articles": 3
+    },
+    {
+      "name": "Figma Blog",
+      "site": "https://www.figma.com/blog",
+      "ok": true,
+      "articles": 3
+    },
+    {
+      "name": "UX Planet",
+      "site": "https://uxplanet.org",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "Prototypr",
+      "site": "https://blog.prototypr.io",
+      "ok": true,
+      "articles": 0
+    }
+  ],
+  "briefings": [
+    {
+      "id": "discovery-mxe0qq9y",
+      "category": "discovery",
+      "categoryLabel": "Product discovery",
+      "title": "Stage-based methods or continuous discovery habits",
+      "dek": "Teams must decide whether to pick research methods by product stage or to run small, ongoing discovery cycles.",
+      "scenario": "A product organization at a large company has a research team that takes requests and picks a method for each project phase. Product trios on several teams want to talk to customers every week instead, and leaders must decide which model to fund.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Match methods to stage",
+          "summary": "The NN/g material organizes research by product development stage (Discover, Explore, Test, Listen) and offers a guide for choosing activities within each. It also treats usability testing as a skill anyone on a product team can pick up, which makes the stage-by-method view usable beyond specialists.",
+          "outlets": [
+            "NN/g"
+          ]
+        },
+        {
+          "label": "Small, ongoing cycles",
+          "summary": "The Product Talk book club centers on Continuous Discovery Habits and its closing chapters on managing discovery cycles, showing work, starting small, and iterating. The emphasis is on building a continuing practice rather than choosing a method for each phase.",
+          "outlets": [
+            "Product Talk"
+          ]
+        }
+      ],
+      "context": "Both sources aim to make research routine for product teams, and neither excerpt rejects the other's approach. One offers a map of methods by stage; the other is about habits and rhythm. The question is mostly how to structure the work, not whether to do it.",
+      "steps": [
+        {
+          "label": "Map current practice",
+          "text": "List which research your teams already do, and note whether it is tied to a project stage or happens on a regular cadence."
+        },
+        {
+          "label": "Pair the approaches",
+          "text": "Try a stage-based method guide for choosing techniques alongside a small weekly discovery routine on one team."
+        },
+        {
+          "label": "Review what changed",
+          "text": "After a few cycles, compare how decisions were informed under each approach and adjust the mix."
+        }
+      ],
+      "caveat": "The excerpts are short and do not compare the two approaches directly, so they give no evidence on which produces better outcomes or fits particular team sizes.",
+      "sources": [
+        {
+          "outlet": "NN/g",
+          "title": "UX Research Cheat Sheet",
+          "url": "https://www.nngroup.com/articles/ux-research-cheat-sheet/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+          "date": "2026-12-04"
+        },
+        {
+          "outlet": "NN/g",
+          "title": "Usability Testing 101",
+          "url": "https://www.nngroup.com/articles/usability-testing-101/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+          "date": "2026-11-27"
+        },
+        {
+          "outlet": "Product Talk",
+          "title": "Chs. 14 & 15: Start Small and Iterate",
+          "url": "https://www.producttalk.org/chs-14-15-start-small-and-iterate/",
+          "date": "2026-12-07"
+        },
+        {
+          "outlet": "Product Talk",
+          "title": "Chs. 12 & 13: Managing Discovery Cycles & Showing Your Work",
+          "url": "https://www.producttalk.org/chs-12-13-managing-discovery-cycles-showing-your-work/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "leadership-mxe0qs30",
+      "category": "leadership",
+      "categoryLabel": "Design leadership",
+      "title": "Communicating under shifting priorities: clarity down, brevity up",
+      "dek": "When plans are moving and stakes are high, leaders must decide what to give their team and what to give executives.",
+      "scenario": "A product organization at a large company has just finished annual planning, and two of its biggest bets are already being questioned. The director has to tell her team what is changing and also brief senior executives who want a fast answer.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Give the team clarity",
+          "summary": "The podcast frames clarity as the main thing a leader owes a team when many things change at once. The hosts discuss this against the backdrop of annual planning season.",
+          "outlets": [
+            "Product Talk"
+          ]
+        },
+        {
+          "label": "Keep executive messages tight",
+          "summary": "The newsletter piece is about communicating with executives in high-stakes situations. Its title points to a short, well-prepared message rather than a long walkthrough.",
+          "outlets": [
+            "Lenny's Newsletter"
+          ]
+        }
+      ],
+      "context": "Both pieces appeared on the same day and deal with communication when conditions are unstable. One looks downward at the team, the other upward at executives. Together they suggest the same leader may need two different approaches in the same week.",
+      "steps": [
+        {
+          "label": "Name what's settled",
+          "text": "Before any meeting, write down what has been decided, what is still open, and what the team can act on now."
+        },
+        {
+          "label": "Draft the short version",
+          "text": "Prepare an executive message that states the situation, your recommendation, and the decision you need, in a form that can be read quickly."
+        },
+        {
+          "label": "Check for consistency",
+          "text": "Compare the team message and the executive message to confirm they describe the same situation, even though their length and detail differ."
+        }
+      ],
+      "caveat": "The excerpts are brief, so they don't show the specific techniques either source recommends or how to handle a conflict between what executives want and what the team needs.",
+      "sources": [
+        {
+          "outlet": "Product Talk",
+          "title": "Clarity - All Things Product Podcast with Teresa Torres & Petra Wille",
+          "url": "https://www.producttalk.org/clarity-all-things-product-podcast-with-teresa-torres-petra-wille/",
+          "date": "2026-12-01"
+        },
+        {
+          "outlet": "Lenny's Newsletter",
+          "title": "Be brief. Be brilliant. Be gone.",
+          "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "tooling-mxe0qtjw",
+      "category": "tooling",
+      "categoryLabel": "Tooling and AI",
+      "title": "Delegate by verifiability or by accountability?",
+      "dek": "Teams must decide whether AI's reach in design work should follow how easily its output can be checked, or how much someone must answer for the result.",
+      "scenario": "A design org at a large retailer is deciding which parts of its research-to-prototype process AI can own. One group wants to hand over anything with a checkable output, while legal and product leads want a named person signing off on anything that touches customer money or health.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Hand over what's checkable",
+          "summary": "Nielsen argues AI gets good at UX tasks in order of how cheaply their results can be verified, and hard-to-verify work follows later rather than never. He expects people to be left with deciding what is worth doing and aligning the team.",
+          "outlets": [
+            "UX Tigers (Jakob Nielsen)"
+          ]
+        },
+        {
+          "label": "Keep a human to answer",
+          "summary": "The UX Collective piece reports that people accept AI drafting and flagging but pull back when it decides something with real consequences. It says the human in the loop is there so that someone can be held responsible, whatever the AI can do.",
+          "outlets": [
+            "UX Collective"
+          ]
+        }
+      ],
+      "context": "Both pieces end up with people keeping the final call, but they get there by different routes: one by forecasting capability, the other by describing what users and organizations expect. A related roundup describes designers using AI to sketch early options and then finishing by hand, which is one working pattern for dividing the work.",
+      "steps": [
+        {
+          "label": "Sort by two axes",
+          "text": "List your recurring design tasks and mark each by how cheaply its output can be checked and how serious the consequences are if it's wrong."
+        },
+        {
+          "label": "Name an owner",
+          "text": "For every task where AI contributes to a consequential decision, assign a specific person who is accountable for the outcome."
+        },
+        {
+          "label": "Pilot early-stage work",
+          "text": "Start by letting AI generate early options in low-stakes stages, with humans refining and finalizing, and review what that changes."
+        }
+      ],
+      "caveat": "These excerpts offer a forecast and one reported study, and say little about how teams actually divide work in practice or what happens when the verifiable and the accountable parts of a task don't line up.",
+      "sources": [
+        {
+          "outlet": "UX Tigers (Jakob Nielsen)",
+          "title": "What UX Tasks Will AI Be Able to Do, and When?",
+          "url": "https://www.uxtigers.com/post/ai-ux-progress-rate",
+          "date": "2026-11-25"
+        },
+        {
+          "outlet": "UX Collective",
+          "title": "We trust AI now. We just want someone to blame when it’s wrong.",
+          "url": "https://uxdesign.cc/we-trust-ai-now-we-just-want-someone-to-blame-when-its-wrong-862ee52597a8?source=rss----138adf9c44c---4",
+          "date": "2026-12-03"
+        },
+        {
+          "outlet": "UX Tigers (Jakob Nielsen)",
+          "title": "UX Roundup: AI Findings Outdated | AI Video Progress | Content Factories | Plain Language | AI Field Research | End of Specialization | AI Sketching | Icon Labels | Rising Expectations | AI Delegation",
+          "url": "https://www.uxtigers.com/post/ux-roundup-20261130",
+          "date": "2026-11-30"
+        }
+      ]
+    }
+  ]
+}

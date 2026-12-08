@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-01T01:17:05.168Z",
+  "generatedAt": "2026-12-08T01:26:45.958Z",
   "model": "claude-sonnet-5-5",
   "lookbackDays": 14,
-  "articlesScanned": 54,
+  "articlesScanned": 49,
   "feeds": [
     {
       "name": "NN/g",
@@ -21,7 +21,7 @@
       "name": "Smashing Magazine",
       "site": "https://www.smashingmagazine.com",
       "ok": true,
-      "articles": 3
+      "articles": 2
     },
     {
       "name": "UX Collective",
@@ -45,7 +45,7 @@
       "name": "Product Talk",
       "site": "https://www.producttalk.org",
       "ok": true,
-      "articles": 5
+      "articles": 4
     },
     {
       "name": "SVPG",
@@ -56,8 +56,9 @@
     {
       "name": "MeasuringU",
       "site": "https://measuringu.com",
-      "ok": true,
-      "articles": 1
+      "ok": false,
+      "articles": 0,
+      "error": "HTTP 403"
     },
     {
       "name": "Rosenfeld Media",
@@ -75,7 +76,7 @@
       "name": "Brad Frost",
       "site": "https://bradfrost.com",
       "ok": true,
-      "articles": 5
+      "articles": 3
     },
     {
       "name": "Figma Blog",
@@ -98,100 +99,167 @@
   ],
   "briefings": [
     {
-      "id": "discovery-mx40bcvb",
+      "id": "discovery-mxe0qq9y",
       "category": "discovery",
       "categoryLabel": "Product discovery",
-      "title": "AI in research: moderate, but synthesize by hand",
-      "dek": "Teams must decide how far to hand moderation and design generation to AI, and where human synthesis has to stay in the loop.",
-      "scenario": "A product team at a large retailer wants an AI moderator to run dozens of interviews, then plans to feed the raw comments straight into a tool that drafts new screens. A researcher worries they won't be able to tell what the AI moderator failed to ask, or whether the drafted designs reflect the real problems.",
+      "title": "Stage-based methods or continuous discovery habits",
+      "dek": "Teams must decide whether to pick research methods by product stage or to run small, ongoing discovery cycles.",
+      "scenario": "A product organization at a large company has a research team that takes requests and picks a method for each project phase. Product trios on several teams want to talk to customers every week instead, and leaders must decide which model to fund.",
       "relation": "emphasis",
       "positions": [
         {
-          "label": "Synthesize before generating",
-          "summary": "Designs from AI were better when it was given synthesized findings and recommendations than when it got only raw user comments. The analysis step still needs human judgment before the AI produces design output.",
+          "label": "Match methods to stage",
+          "summary": "The NN/g material organizes research by product development stage (Discover, Explore, Test, Listen) and offers a guide for choosing activities within each. It also treats usability testing as a skill anyone on a product team can pick up, which makes the stage-by-method view usable beyond specialists.",
           "outlets": [
             "NN/g"
           ]
         },
         {
-          "label": "Measure what moderators miss",
-          "summary": "Participant time is scarce, so it matters whether a moderator, human or AI, got everything useful from a session. Missed topics are hard to spot, which makes moderator quality hard to measure. The authors offer a first attempt at doing so.",
+          "label": "Small, ongoing cycles",
+          "summary": "The Product Talk book club centers on Continuous Discovery Habits and its closing chapters on managing discovery cycles, showing work, starting small, and iterating. The emphasis is on building a continuing practice rather than choosing a method for each phase.",
           "outlets": [
-            "MeasuringU"
+            "Product Talk"
           ]
         }
       ],
-      "context": "The two pieces cover different stages of one pipeline: collecting data in sessions, and turning that data into design. Both point to a gap in checking AI's work. Nobody can easily see what a moderator never asked, and AI output depends on how well its input was prepared.",
+      "context": "Both sources aim to make research routine for product teams, and neither excerpt rejects the other's approach. One offers a map of methods by stage; the other is about habits and rhythm. The question is mostly how to structure the work, not whether to do it.",
       "steps": [
         {
-          "label": "Audit coverage",
-          "text": "Run a human-moderated and an AI-moderated session on the same task and compare which facts each one surfaced."
+          "label": "Map current practice",
+          "text": "List which research your teams already do, and note whether it is tied to a project stage or happens on a regular cadence."
         },
         {
-          "label": "Synthesize first",
-          "text": "Have researchers distill findings and recommendations before any design generation, rather than passing transcripts straight to the tool."
+          "label": "Pair the approaches",
+          "text": "Try a stage-based method guide for choosing techniques alongside a small weekly discovery routine on one team."
         },
         {
-          "label": "Review the output",
-          "text": "Have a researcher check AI-generated designs against the synthesized findings before they reach the roadmap."
+          "label": "Review what changed",
+          "text": "After a few cycles, compare how decisions were informed under each approach and adjust the mix."
         }
       ],
-      "caveat": "The excerpt for the moderator comparison doesn't report its results, so whether AI moderators match human ones is not settled here, and neither excerpt describes study methods in detail.",
+      "caveat": "The excerpts are short and do not compare the two approaches directly, so they give no evidence on which produces better outcomes or fits particular team sizes.",
       "sources": [
         {
           "outlet": "NN/g",
-          "title": "Can AI Generate Good Designs from Raw User Data?",
-          "url": "https://www.nngroup.com/articles/raw-data-vs-synthesized-data/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-          "date": "2026-11-20"
+          "title": "UX Research Cheat Sheet",
+          "url": "https://www.nngroup.com/articles/ux-research-cheat-sheet/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+          "date": "2026-12-04"
         },
         {
-          "outlet": "MeasuringU",
-          "title": "Do AI and Human Moderators Uncover the Same Facts?",
-          "url": "https://measuringu.com/do-ai-and-human-moderators-uncover-the-same-facts/?utm_source=rss&utm_medium=rss&utm_campaign=do-ai-and-human-moderators-uncover-the-same-facts",
-          "date": "2026-11-17"
+          "outlet": "NN/g",
+          "title": "Usability Testing 101",
+          "url": "https://www.nngroup.com/articles/usability-testing-101/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+          "date": "2026-11-27"
+        },
+        {
+          "outlet": "Product Talk",
+          "title": "Chs. 14 & 15: Start Small and Iterate",
+          "url": "https://www.producttalk.org/chs-14-15-start-small-and-iterate/",
+          "date": "2026-12-07"
+        },
+        {
+          "outlet": "Product Talk",
+          "title": "Chs. 12 & 13: Managing Discovery Cycles & Showing Your Work",
+          "url": "https://www.producttalk.org/chs-12-13-managing-discovery-cycles-showing-your-work/",
+          "date": "2026-11-30"
         }
       ]
     },
     {
-      "id": "leadership-mx40be6w",
+      "id": "leadership-mxe0qs30",
       "category": "leadership",
       "categoryLabel": "Design leadership",
-      "title": "Designers after execution: judge, or build?",
-      "dek": "As AI takes over production work, teams must decide whether to point designers toward pure judgment and alignment, or toward owning more of what ships.",
-      "scenario": "A design org at a large company is planning next year's hiring while its prototyping and UI production work is increasingly done by AI tools. Leadership is split between hiring fewer, more senior decision-makers and retraining designers to work in code alongside engineers.",
+      "title": "Communicating under shifting priorities: clarity down, brevity up",
+      "dek": "When plans are moving and stakes are high, leaders must decide what to give their team and what to give executives.",
+      "scenario": "A product organization at a large company has just finished annual planning, and two of its biggest bets are already being questioned. The director has to tell her team what is changing and also brief senior executives who want a fast answer.",
       "relation": "emphasis",
       "positions": [
         {
-          "label": "Judgment and alignment remain",
-          "summary": "Nielsen argues AI improves fastest on tasks whose results are cheap to check, and that harder-to-check work follows later. He expects that by 2030 humans will be left deciding what is worth doing and getting the team aligned.",
+          "label": "Give the team clarity",
+          "summary": "The podcast frames clarity as the main thing a leader owes a team when many things change at once. The hosts discuss this against the backdrop of annual planning season.",
+          "outlets": [
+            "Product Talk"
+          ]
+        },
+        {
+          "label": "Keep executive messages tight",
+          "summary": "The newsletter piece is about communicating with executives in high-stakes situations. Its title points to a short, well-prepared message rather than a long walkthrough.",
+          "outlets": [
+            "Lenny's Newsletter"
+          ]
+        }
+      ],
+      "context": "Both pieces appeared on the same day and deal with communication when conditions are unstable. One looks downward at the team, the other upward at executives. Together they suggest the same leader may need two different approaches in the same week.",
+      "steps": [
+        {
+          "label": "Name what's settled",
+          "text": "Before any meeting, write down what has been decided, what is still open, and what the team can act on now."
+        },
+        {
+          "label": "Draft the short version",
+          "text": "Prepare an executive message that states the situation, your recommendation, and the decision you need, in a form that can be read quickly."
+        },
+        {
+          "label": "Check for consistency",
+          "text": "Compare the team message and the executive message to confirm they describe the same situation, even though their length and detail differ."
+        }
+      ],
+      "caveat": "The excerpts are brief, so they don't show the specific techniques either source recommends or how to handle a conflict between what executives want and what the team needs.",
+      "sources": [
+        {
+          "outlet": "Product Talk",
+          "title": "Clarity - All Things Product Podcast with Teresa Torres & Petra Wille",
+          "url": "https://www.producttalk.org/clarity-all-things-product-podcast-with-teresa-torres-petra-wille/",
+          "date": "2026-12-01"
+        },
+        {
+          "outlet": "Lenny's Newsletter",
+          "title": "Be brief. Be brilliant. Be gone.",
+          "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "tooling-mxe0qtjw",
+      "category": "tooling",
+      "categoryLabel": "Tooling and AI",
+      "title": "Delegate by verifiability or by accountability?",
+      "dek": "Teams must decide whether AI's reach in design work should follow how easily its output can be checked, or how much someone must answer for the result.",
+      "scenario": "A design org at a large retailer is deciding which parts of its research-to-prototype process AI can own. One group wants to hand over anything with a checkable output, while legal and product leads want a named person signing off on anything that touches customer money or health.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Hand over what's checkable",
+          "summary": "Nielsen argues AI gets good at UX tasks in order of how cheaply their results can be verified, and hard-to-verify work follows later rather than never. He expects people to be left with deciding what is worth doing and aligning the team.",
           "outlets": [
             "UX Tigers (Jakob Nielsen)"
           ]
         },
         {
-          "label": "Designers who build",
-          "summary": "Eisner's book presents design engineering as a model AI is making mainstream, where designers work in code and ship more of their own work. Design judgment stays central, but fewer handoffs mean more of it reaches the finished product.",
+          "label": "Keep a human to answer",
+          "summary": "The UX Collective piece reports that people accept AI drafting and flagging but pull back when it decides something with real consequences. It says the human in the loop is there so that someone can be held responsible, whatever the AI can do.",
           "outlets": [
-            "Rosenfeld Media"
+            "UX Collective"
           ]
         }
       ],
-      "context": "Both pieces assume execution is being absorbed by AI, but they differ on where designers' value ends up: in a narrowing set of decisions, or in a wider span of making. A related essay in the set suggests agents may soon be the ones reading interfaces, and that design may return to solving problems. A companion series looks at how the work is changing the people doing it.",
+      "context": "Both pieces end up with people keeping the final call, but they get there by different routes: one by forecasting capability, the other by describing what users and organizations expect. A related roundup describes designers using AI to sketch early options and then finishing by hand, which is one working pattern for dividing the work.",
       "steps": [
         {
-          "label": "Sort tasks by verifiability",
-          "text": "List your team's recurring tasks and mark which have results that can be checked cheaply, since those are the likeliest to be automated first."
+          "label": "Sort by two axes",
+          "text": "List your recurring design tasks and mark each by how cheaply its output can be checked and how serious the consequences are if it's wrong."
         },
         {
-          "label": "Pilot code-adjacent work",
-          "text": "Let a few designers ship small production changes directly, and note which handoffs disappear and which quality problems appear."
+          "label": "Name an owner",
+          "text": "For every task where AI contributes to a consequential decision, assign a specific person who is accountable for the outcome."
         },
         {
-          "label": "Name the owned decisions",
-          "text": "Write down which decisions about what to build and for whom your designers explicitly own, and make them part of role definitions."
+          "label": "Pilot early-stage work",
+          "text": "Start by letting AI generate early options in low-stakes stages, with humans refining and finalizing, and review what that changes."
         }
       ],
-      "caveat": "These excerpts are short and mostly forward-looking, so they offer no evidence on how either path is working in real teams or what it does to hiring and career ladders.",
+      "caveat": "These excerpts offer a forecast and one reported study, and say little about how teams actually divide work in practice or what happens when the verifiable and the accountable parts of a task don't line up.",
       "sources": [
         {
           "outlet": "UX Tigers (Jakob Nielsen)",
@@ -200,78 +268,10 @@
           "date": "2026-11-25"
         },
         {
-          "outlet": "Rosenfeld Media",
-          "title": "Design what gets shipped with David Eisner’s new book, Product Design Engineering",
-          "url": "https://rosenfeldmedia.com/design-what-gets-shipped-with-david-eisners-new-book/",
-          "date": "2026-11-20"
-        },
-        {
           "outlet": "UX Collective",
-          "title": "The end of the interface is the beginning of design",
-          "url": "https://uxdesign.cc/the-end-of-the-interface-is-the-beginning-of-design-69752781d066?source=rss----138adf9c44c---4",
-          "date": "2026-11-28"
-        },
-        {
-          "outlet": "UX Collective",
-          "title": "What working with AI is doing to us",
-          "url": "https://uxdesign.cc/what-working-with-ai-is-doing-to-us-c0df05190b66?source=rss----138adf9c44c---4",
-          "date": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "id": "tooling-mx40bfgw",
-      "category": "tooling",
-      "categoryLabel": "Tooling and AI",
-      "title": "Where designers should hand work to AI",
-      "dek": "Teams must decide which design stages AI can draft and which stay under a person's direct control.",
-      "scenario": "A product team at a large retailer is told to ship faster, and one designer has started using AI for early layouts and for generating front-end code. The team lead needs to decide which stages stay human-led and which can be delegated without lowering quality.",
-      "relation": "emphasis",
-      "positions": [
-        {
-          "label": "Human-led, AI constrained",
-          "summary": "One practitioner describes building a process in which the designer directs the work and limits how much code the AI writes. Control of the process stays with the person, and AI output is held to a narrow scope.",
-          "outlets": [
-            "UX Collective"
-          ]
-        },
-        {
-          "label": "AI drafts, human finishes",
-          "summary": "A trend roundup says designers use AI to sketch early options and then complete the work by hand. A solo designer's account of facing a heavy workload reports that some AI uses worked and others fell short, which suggests delegation needs testing stage by stage.",
-          "outlets": [
-            "UX Tigers (Jakob Nielsen)",
-            "UX Collective"
-          ]
-        }
-      ],
-      "context": "AI tools now sit inside common design software and can handle exploration, research support and code generation. Practitioners are moving from casual trials to settled habits. The roundup also notes that AI is merging skills that used to be separate, which blurs where design work ends and other roles begin.",
-      "steps": [
-        {
-          "label": "Map your stages",
-          "text": "List the stages of your workflow, from discovery through handoff, and mark where an error would be costly or hard to notice."
-        },
-        {
-          "label": "Delegate early options",
-          "text": "Try AI first on low-risk early exploration, such as rough sketches and alternatives, where a person will refine the result anyway."
-        },
-        {
-          "label": "Cap and review output",
-          "text": "Set limits on how much the AI produces at each step and require a human check before anything moves to the next stage."
-        }
-      ],
-      "caveat": "These excerpts are short and mostly anecdotal, so they give no evidence on quality, speed or team-level outcomes, and they say little about research or accessibility work.",
-      "sources": [
-        {
-          "outlet": "UX Collective",
-          "title": "How I cut the code Claude writes by up to 16× and 97% per coded section",
-          "url": "https://uxdesign.cc/how-i-cut-claude-tokens-by-up-to-95-in-product-design-and-improved-design-quality-d9dc7cec148f?source=rss----138adf9c44c---4",
-          "date": "2026-11-28"
-        },
-        {
-          "outlet": "UX Collective",
-          "title": "How I use AI as a solo designer",
-          "url": "https://uxdesign.cc/how-do-i-use-ai-as-a-solo-designer-956a3954614e?source=rss----138adf9c44c---4",
-          "date": "2026-11-27"
+          "title": "We trust AI now. We just want someone to blame when it’s wrong.",
+          "url": "https://uxdesign.cc/we-trust-ai-now-we-just-want-someone-to-blame-when-its-wrong-862ee52597a8?source=rss----138adf9c44c---4",
+          "date": "2026-12-03"
         },
         {
           "outlet": "UX Tigers (Jakob Nielsen)",
