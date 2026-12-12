@@ -17,6 +17,7 @@ data/briefings.json        Latest run output (starts as "pending")
 data/archive/              Dated copy of every successful run; each briefing carries a questionId
 data/trends.json           Tracked questions by week, built from data/archive/ (feeds the trend chart)
 scripts/feeds.json         Publications to read — edit freely
+scripts/settings.json      Scenario settings (line of work + example workflows) — edit freely
 scripts/questions.json     The tracked questions (fixed ids). Add one when a "new" question comes up twice
 scripts/ingest.mjs         Pipeline: fetch → group → synthesize → validate → tag → write → build trends
 scripts/build-trends.mjs   Rebuilds data/trends.json from the archive (also runs on its own)
@@ -48,6 +49,18 @@ Local test without API calls: `npm ci && npm run ingest:dry` (fetches feeds only
 - Model output is rendered with `textContent` only; non-http(s) URLs are dropped.
 - The page shows the real run date, article count, and feed status, and flags the
   briefing as overdue if the last run is more than 9 days old.
+
+## Scenarios and caveats
+
+Each briefing's scenario is set in a line of work from `scripts/settings.json`. The code assigns the settings: a
+different one for each briefing in a run, and none used the week before unless the list runs out. The model may switch
+to another listed setting when the assigned one doesn't fit, and the briefing records which one it used (`setting`).
+A scenario that names a generic organization ("a large retailer", "a large company") is rejected; the model gets one
+more try, and if it's still generic the briefing is published without a scenario.
+
+The caveat names one specific limit (a vendor source, a single anecdote or study, positions never tested against each
+other, one kind of team only) or is left out. The page already says briefings are built from excerpts, so a caveat that
+only says the excerpts are short is dropped in code. Briefings published before 2026-12-12 are left as they were.
 
 ## Trend tracking
 

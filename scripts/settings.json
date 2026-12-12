@@ -1,0 +1,10 @@
+[
+  { "id": "airline-ops", "setting": "airline operations", "examples": "crew scheduling, irregular operations recovery, catering and onboard service" },
+  { "id": "retail-bank", "setting": "a retail bank", "examples": "loan applications, fraud alerts, branch and call-center tools" },
+  { "id": "healthcare", "setting": "a hospital or clinic", "examples": "patient portal, clinical intake, scheduling" },
+  { "id": "insurer", "setting": "an insurer", "examples": "claims handling, adjuster tools, policy servicing" },
+  { "id": "b2b-saas", "setting": "a B2B software company", "examples": "admin console, onboarding, permissions" },
+  { "id": "state-agency", "setting": "a state agency", "examples": "benefits applications, licensing, caseworker tools" },
+  { "id": "manufacturing", "setting": "a manufacturer", "examples": "master data requests, supplier onboarding, plant floor tools" },
+  { "id": "logistics", "setting": "a logistics operator", "examples": "warehouse operations, routing, dispatch" }
+]

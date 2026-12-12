@@ -56,7 +56,7 @@
       el('div', {}, el('h4', { text: 'What to try' }),
         el('ol', { class: 'steps' }, (b.steps || []).map((s) =>
           el('li', {}, el('span', {}, el('strong', { text: s.label + '. ' }), s.text))))),
-      el('p', { class: 'caveat', text: 'What these sources don’t settle: ' + b.caveat })
+      b.caveat ? el('p', { class: 'caveat', text: 'What these sources don’t settle: ' + b.caveat }) : null
     );
     toggle.addEventListener('click', () => {
       const open = detail.hidden;
@@ -71,9 +71,9 @@
         el('span', { text: `${plural(sources.length, 'article')} from ${plural(outletCount, 'publication')}` })),
       el('h2', { id: `title-${i}`, text: b.title }),
       el('p', { class: 'dek', text: b.dek }),
-      el('div', { class: 'pm-alert pm-alert--warning pm-alert--inline scenario' },
+      b.scenario ? el('div', { class: 'pm-alert pm-alert--warning pm-alert--inline scenario' },
         el('p', { class: 'pm-alert__title', text: 'Illustrative scenario' }),
-        el('p', { text: b.scenario })),
+        el('p', { text: b.scenario })) : null,
       el('p', { class: 'positions-head', text: b.relation === 'disagree' ? 'Where the sources disagree' : 'Where the sources put the weight' }),
       el('div', { class: 'positions' }, (b.positions || []).map((p) =>
         el('section', { class: 'position' },
