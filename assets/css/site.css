@@ -75,7 +75,9 @@
      week with no run. Laptop: one row per question, a column per week. Under 860px: each row stacks. ---- */
   .pg-briefing .trend { margin-top: var(--pm-space-8); border-top: 1px solid var(--pm-color-chart-grid) }
   .pg-briefing .trend-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--pm-space-24) auto; gap: var(--pm-space-4); align-items: center; padding: var(--pm-space-3) 0; border-bottom: 1px solid var(--pm-color-chart-grid) }
-  .pg-briefing .trend-label { display: flex; align-items: flex-start; gap: var(--pm-space-2) }
+  .pg-briefing .trend-label { display: grid; grid-template-columns: var(--pm-space-6) minmax(0, 1fr); gap: var(--pm-space-2); align-items: baseline }
+  .pg-briefing .trend-num { font-family: var(--pm-font-family-display); font-size: var(--pm-type-body-size); color: var(--pm-color-text-tertiary); text-align: right; font-variant-numeric: tabular-nums }
+  .pg-briefing .trend-help { margin-left: var(--pm-space-1); vertical-align: text-bottom }   /* sits at the end of the question's last line */
   .pg-briefing .trend-q { font-size: var(--pm-type-body-size); line-height: var(--pm-font-line-height-snug); color: var(--pm-color-text-primary); max-width: 52ch }
   .pg-briefing .trend-row[data-kind="new"] .trend-q { color: var(--pm-color-text-secondary) }
   .pg-briefing .trend-count { font-size: var(--pm-type-small-size); color: var(--pm-color-text-secondary); white-space: nowrap }

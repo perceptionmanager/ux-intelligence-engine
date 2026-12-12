@@ -181,10 +181,17 @@
         return cell;
       })));
 
-    const row = (kind, label, count, items, title, body, state) => {
+    // rank: questions with the same number of weeks share a number (1, 2, 2, 4)
+    rows.forEach((r, i) => { r.rank = i && r.weeksSeen === rows[i - 1].weeksSeen ? rows[i - 1].rank : i + 1; });
+
+    const row = (kind, rank, label, count, items, title, body, state) => {
       const h = help(label, title, body, items);
       return el('div', { class: 'trend-row', 'data-kind': kind },
-        el('span', { class: 'pm-help trend-label' }, el('span', { class: 'trend-q', text: label }), h.btn, h.card),
+        el('span', { class: 'trend-label' },
+          el('span', { class: 'trend-num', text: rank ? String(rank) : '' }),
+          el('span', { class: 'trend-q', text: label },
+            // the help wraps the icon only, so its card opens next to the icon (design system placement rules)
+            el('span', { class: 'pm-help trend-help' }, h.btn, h.card))),
         el('span', { class: 'trend-count', text: count }),
         strip(state));
     };
@@ -192,11 +199,11 @@
     const of = (n) => `${n} of ${runWeeks.length} weeks`;
 
     chart.replaceChildren(head,
-      ...rows.map((r) => row('question', r.question, of(r.weeksSeen), itemsOf(r.hits),
+      ...rows.map((r) => row('question', r.rank, r.question, of(r.weeksSeen), itemsOf(r.hits),
         `Came up in ${of(r.weeksSeen)} with a run`,
         r.weeksSeen ? 'Briefings that matched this question, newest first:' : 'No briefing has matched this question in these weeks.',
         (w) => (!w.run ? 'norun' : w.briefings.some((b) => b.questionId === r.id) ? 'hit' : 'miss'))),
-      row('new', 'New questions, not on the list yet', of(new Set(newHits.map((h) => h.week)).size), itemsOf(newHits),
+      row('new', null, 'New questions, not on the list yet', of(new Set(newHits.map((h) => h.week)).size), itemsOf(newHits),
         'Briefings that matched none of the tracked questions',
         'A question joins the list after it comes up twice. Newest first:',
         (w) => (!w.run ? 'norun' : w.briefings.some((b) => b.questionId === 'new') ? 'new' : 'miss')));
