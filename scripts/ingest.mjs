@@ -2,7 +2,8 @@
 // 1. Pull recent articles from the RSS/Atom feeds in feeds.json
 // 2. Ask Claude to group them by a shared practical question (≥2 outlets per theme)
 // 3. Ask Claude to write one briefing per theme from titles + excerpts only
-// 4. Write data/briefings.json (+ a dated archive copy) with real run metadata
+// 4. Ask Claude to match each briefing to a tracked question in questions.json (or mark it "new")
+// 5. Write data/briefings.json (+ a dated archive copy) with real run metadata, then rebuild data/trends.json
 //
 // Fails loudly (exit 1, nothing written) if too few feeds respond or no briefing
 // survives validation, so the previous briefing stays live instead of a broken one.
@@ -11,6 +12,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
+import { buildTrends } from './build-trends.mjs';
 
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
 const API_KEY = process.env.ANTHROPIC_API_KEY;
@@ -176,6 +178,24 @@ Use "disagree" only when the excerpts show articles taking opposing views; other
 Each position must cite at least one id from the provided list, and the two positions must cite different articles.
 If the articles don't support a coherent briefing, respond with {"skip": true}.`;
 
+const TAG_SYSTEM = `You match weekly UX briefings to a fixed list of tracked questions.
+You receive the tracked questions (id: question) and the briefings (index, title, decision).
+For each briefing, pick the one tracked question it addresses at its core.
+If none fits closely, use "new". Do not stretch a question to cover a briefing; "new" is a normal answer.
+
+Respond with JSON only:
+{"tags":[{"i":0,"questionId":"one of the ids, or new"}]}`;
+
+// Tagging never fails the run: a briefing that can't be tagged keeps questionId null and counts toward no question.
+export function applyTags(briefings, tags, questions) {
+  const ids = new Set(questions.map((q) => q.id));
+  const byIndex = new Map((Array.isArray(tags) ? tags : []).map((t) => [t?.i, t?.questionId]));
+  return briefings.map((b, i) => {
+    const q = byIndex.get(i);
+    return { ...b, questionId: ids.has(q) || q === 'new' ? q : null };
+  });
+}
+
 const fmtItem = (it) => `[${it.id}] ${it.outlet} · ${new Date(it.time).toISOString().slice(0, 10)}\nTitle: ${it.title}\nExcerpt: ${it.excerpt || '(none)'}`;
 
 // ── Validation ──────────────────────────────────────────────────
@@ -304,6 +324,18 @@ async function main() {
 
   if (briefings.length === 0) throw new Error('No briefing passed validation. Keeping the previous briefing.');
 
+  const questions = JSON.parse(await readFile(new URL('scripts/questions.json', ROOT), 'utf8'));
+  let tagged;
+  try {
+    const { tags } = await claude(TAG_SYSTEM,
+      `Tracked questions:\n${questions.map((q) => `${q.id}: ${q.question}`).join('\n')}\n\nBriefings:\n${briefings.map((b, i) => `${i}. ${b.title}: ${b.dek}`).join('\n')}`, 500);
+    tagged = applyTags(briefings, tags, questions);
+  } catch (err) {
+    console.warn(`  ✗ tagging failed, briefings left untagged: ${err.message}`);
+    tagged = applyTags(briefings, [], questions);
+  }
+  tagged.forEach((b) => console.log(`  → ${b.questionId ?? 'untagged'}: ${b.title}`));
+
   const out = {
     status: 'ok',
     generatedAt: new Date().toISOString(),
@@ -311,7 +343,7 @@ async function main() {
     lookbackDays: LOOKBACK_DAYS,
     articlesScanned: items.length,
     feeds: feedStatus,
-    briefings,
+    briefings: tagged,
   };
 
   const json = JSON.stringify(out, null, 2) + '\n';
@@ -319,6 +351,7 @@ async function main() {
   await writeFile(new URL('data/briefings.json', ROOT), json);
   await writeFile(new URL(`data/archive/${out.generatedAt.slice(0, 10)}.json`, ROOT), json);
   console.log(`Wrote ${briefings.length} briefings.`);
+  await buildTrends();
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

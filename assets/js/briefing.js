@@ -65,7 +65,7 @@
       toggle.textContent = open ? 'Hide context and next steps' : 'Show context and next steps';
     });
 
-    return el('article', { class: 'pm-card briefing', 'data-category': b.category, 'aria-labelledby': `title-${i}` },
+    return el('article', { class: 'pm-card briefing', 'data-category': b.category, 'data-question': b.questionId || null, 'aria-labelledby': `title-${i}` },
       el('div', { class: 'briefing-meta' },
         el('span', { class: 'pm-tag', text: b.categoryLabel }),
         el('span', { text: `${plural(sources.length, 'article')} from ${plural(outletCount, 'publication')}` })),
@@ -136,6 +136,107 @@
     document.getElementById('sourceStatus').hidden = false;
   }
 
+  /* ---- trends: which tracked questions came up in which weeks (data/trends.json, built from the archive) ----
+     Layout: on a laptop, one row per question with a column per week; under 860px each row stacks (question and
+     count, then the week strip under it). Colors are the design system's chart tokens, set in site.css. */
+  const TREND_WINDOW = 12; // weeks shown and counted
+  const fmtWeek = (ymd, opts = { month: 'short', day: 'numeric' }) => new Date(ymd + 'T12:00:00Z').toLocaleDateString(undefined, { ...opts, timeZone: 'UTC' });
+  let helpSeq = 0;
+
+  function help(label, title, body, items) {
+    const id = `trend-help-${++helpSeq}`;
+    const card = el('div', { class: 'pm-help__card', id, role: 'tooltip' },
+      el('p', { class: 'pm-help__title', text: title }),
+      body ? el('p', { text: body }) : null,
+      items.length ? el('ul', { class: 'pm-help__list' }, items.map((it) => el('li', {}, it.title, el('span', { text: it.meta })))) : null);
+    const btn = el('button', { class: 'pm-help__btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': 'About: ' + label });
+    btn.innerHTML = '<svg class="pm-icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pm-icon-info"/></svg>'; // static markup only
+    return { btn, card };
+  }
+
+  function renderTrends(trends) {
+    const weeks = (trends.weeks || []).slice(-TREND_WINDOW);
+    const runWeeks = weeks.filter((w) => w.run);
+    if (runWeeks.length < 2) return null; // one week is not a trend
+
+    const hitsFor = (qid) => runWeeks.flatMap((w) => w.briefings.filter((b) => b.questionId === qid).map((b) => ({ ...b, week: w.week })));
+    const rows = (trends.questions || []).map((q) => ({ ...q, hits: hitsFor(q.id) }))
+      .map((r) => ({ ...r, weeksSeen: new Set(r.hits.map((h) => h.week)).size, last: r.hits.length ? r.hits[r.hits.length - 1].week : '' }))
+      .sort((a, b) => b.weeksSeen - a.weeksSeen || b.last.localeCompare(a.last));
+    const newHits = hitsFor('new');
+
+    const chart = document.getElementById('trendChart');
+    const strip = (state) => el('span', { class: 'trend-strip', 'aria-hidden': 'true' }, weeks.map((w) => el('span', { class: 'trend-dot', 'data-state': state(w) })));
+
+    // week header (laptop): month shown where it changes, day under it
+    let prevMonth = '';
+    const head = el('div', { class: 'trend-row trend-head', 'aria-hidden': 'true' },
+      el('span'), el('span', { class: 'trend-count', text: 'Weeks' }),
+      el('span', { class: 'trend-strip' }, weeks.map((w) => {
+        const m = fmtWeek(w.week, { month: 'short' });
+        const cell = el('span', { class: 'trend-week' + (w.run ? '' : ' is-norun') },
+          el('span', { class: 'trend-week__m', text: m !== prevMonth ? m : '' }),
+          el('span', { class: 'trend-week__d', text: fmtWeek(w.week, { day: 'numeric' }) }));
+        prevMonth = m;
+        return cell;
+      })));
+
+    const row = (kind, label, count, items, title, body, state) => {
+      const h = help(label, title, body, items);
+      return el('div', { class: 'trend-row', 'data-kind': kind },
+        el('span', { class: 'pm-help trend-label' }, el('span', { class: 'trend-q', text: label }), h.btn, h.card),
+        el('span', { class: 'trend-count', text: count }),
+        strip(state));
+    };
+    const itemsOf = (hits) => hits.slice().reverse().slice(0, 6).map((h) => ({ title: h.title, meta: 'Week of ' + fmtWeek(h.week, { month: 'short', day: 'numeric', year: 'numeric' }) }));
+    const of = (n) => `${n} of ${runWeeks.length} weeks`;
+
+    chart.replaceChildren(head,
+      ...rows.map((r) => row('question', r.question, of(r.weeksSeen), itemsOf(r.hits),
+        `Came up in ${of(r.weeksSeen)} with a run`,
+        r.weeksSeen ? 'Briefings that matched this question, newest first:' : 'No briefing has matched this question in these weeks.',
+        (w) => (!w.run ? 'norun' : w.briefings.some((b) => b.questionId === r.id) ? 'hit' : 'miss'))),
+      row('new', 'New questions, not on the list yet', of(new Set(newHits.map((h) => h.week)).size), itemsOf(newHits),
+        'Briefings that matched none of the tracked questions',
+        'A question joins the list after it comes up twice. Newest first:',
+        (w) => (!w.run ? 'norun' : w.briefings.some((b) => b.questionId === 'new') ? 'new' : 'miss')));
+
+    // lead sentence, from the data
+    const top = rows.filter((r) => r.weeksSeen === rows[0].weeksSeen && r.weeksSeen > 0);
+    const gaps = weeks.length - runWeeks.length;
+    const latest = runWeeks[runWeeks.length - 1];
+    const latestNew = latest.briefings.filter((b) => b.questionId === 'new').length;
+    const parts = [`I track ${rows.length} questions across ${runWeeks.length} weekly runs since ${fmtWeek(weeks[0].week, { month: 'long', day: 'numeric' })}.`];
+    if (top.length === 1) parts.push(`The most persistent one came up in ${of(top[0].weeksSeen)}: “${top[0].question}”`);
+    else if (top.length > 1) parts.push(`${top.length} questions are tied for the most weeks, at ${of(top[0].weeksSeen)} each.`);
+    if (latestNew) parts.push(`The latest run raised ${latestNew === 1 ? 'one question' : latestNew + ' questions'} not on the list.`);
+    if (gaps) parts.push(`${gaps === 1 ? 'One week' : gaps + ' weeks'} had no run and ${gaps === 1 ? 'shows' : 'show'} as a gap.`);
+    const lead = parts.join(' ');
+    document.getElementById('trendLead').textContent = lead;
+    chart.setAttribute('role', 'group');
+    chart.setAttribute('aria-label', 'Tracked questions by week. ' + lead);
+    document.getElementById('trendAxis').textContent =
+      `Each dot is one week, starting Monday, from ${fmtWeek(weeks[0].week)} to ${fmtWeek(weeks[weeks.length - 1].week, { month: 'short', day: 'numeric', year: 'numeric' })}, oldest on the left.`;
+    document.getElementById('trends').hidden = false;
+
+    // label each briefing card with its question's history
+    const seen = new Map(rows.map((r) => [r.id, r.weeksSeen]));
+    feedEl.querySelectorAll('.briefing[data-question]').forEach((card) => {
+      const qid = card.dataset.question;
+      const text = qid === 'new' ? 'New question this week' : seen.has(qid) ? `Recurring question: ${of(seen.get(qid))}` : null;
+      if (text) card.querySelector('.briefing-meta').append(el('span', { class: 'briefing-trend', 'data-kind': qid === 'new' ? 'new' : 'question', text }));
+    });
+    return true;
+  }
+
+  async function loadTrends() {
+    try {
+      const res = await fetch('data/trends.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      renderTrends(await res.json());
+    } catch { /* the trend chart is optional: the briefings still show without it */ }
+  }
+
   function notice(title, body) {
     feedEl.replaceChildren(el('div', { class: 'notice' }, el('h2', { text: title }), el('p', { text: body })));
   }
@@ -168,6 +269,7 @@
     feedEl.replaceChildren(...data.briefings.map(renderBriefing));
     renderFilters(data.briefings);
     renderSources(data.feeds);
+    loadTrends();
   }
 
   load();

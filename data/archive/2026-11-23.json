@@ -164,7 +164,8 @@
           "url": "https://www.uxtigers.com/post/ux-roundup-20261113",
           "date": "2026-11-13"
         }
-      ]
+      ],
+      "questionId": "synthetic-participants"
     },
     {
       "id": "tooling-mwtwe93l",
@@ -226,7 +227,8 @@
           "url": "https://www.figma.com/blog/workflow-lab-specs-and-the-figma-agent/",
           "date": "2026-11-20"
         }
-      ]
+      ],
+      "questionId": "prototype-in-code"
     }
   ]
 }

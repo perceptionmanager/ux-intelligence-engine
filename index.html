@@ -11,10 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <!-- Shared perceptionmanager design tokens. Pinned to a release: bump the version to take updates. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.12.0/dist/tokens.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.12.0/dist/components.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.12.0/dist/shell.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261116-ds07">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.14.0/dist/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.14.0/dist/components.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.14.0/dist/shell.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-trends">
 </head>
 <body class="pg-briefing">
 
@@ -73,6 +73,20 @@
       </div>
     </div>
 
+    <!-- TRENDS: which tracked questions came up in which weeks (data/trends.json) -->
+    <section class="pm-wrap pm-section" id="trends" hidden>
+      <h2>Questions that keep coming back</h2>
+      <p class="pm-section__desc" id="trendLead"></p>
+      <div class="trend" id="trendChart"></div>
+      <ul class="trend-legend" aria-label="Legend">
+        <li><span class="trend-dot" data-state="hit" aria-hidden="true"></span>Came up that week</li>
+        <li><span class="trend-dot" data-state="new" aria-hidden="true"></span>New question, not on the list yet</li>
+        <li><span class="trend-dot" data-state="miss" aria-hidden="true"></span>Didn’t come up</li>
+        <li><span class="trend-dot" data-state="norun" aria-hidden="true"></span>No run that week</li>
+      </ul>
+      <p class="pm-split__note trend-axis" id="trendAxis"></p>
+    </section>
+
     <!-- BRIEFINGS -->
     <section class="pm-wrap pm-section" id="briefings">
       <h2>This week’s briefings</h2>
@@ -87,7 +101,7 @@
     <section class="pm-wrap pm-split" id="method">
       <h2>How this briefing is made</h2>
       <div>
-        <p class="pm-split__intro">An automated pipeline runs every Monday. Nothing on this page is written by hand, and nothing is updated between runs.</p>
+        <p class="pm-split__intro">An automated pipeline runs every Monday. The briefings are not written by hand, and nothing is updated between runs.</p>
         <div class="pm-step">
           <div class="pm-step__line"></div>
           <div class="pm-step__num" data-color-slot="step0">1</div>
@@ -104,8 +118,13 @@
           <div><h3>Synthesize</h3><p>Claude writes each briefing from article titles and excerpts only, not full text. Read it as a map to the articles, not a summary of them.</p></div>
         </div>
         <div class="pm-step">
+          <div class="pm-step__line"></div>
           <div class="pm-step__num" data-color-slot="step3">4</div>
           <div><h3>Check</h3><p>Code rejects any briefing that cites an article outside its group. If fewer than three feeds respond, the run fails and the previous briefing stays up.</p></div>
+        </div>
+        <div class="pm-step">
+          <div class="pm-step__num" data-color-slot="step4">5</div>
+          <div><h3>Track</h3><p>Claude matches each briefing to one question on a fixed list, or marks it as new. The list is mine: a new question joins it after it comes up twice. Every run is archived, and the chart above counts the weeks each question came up. Briefings from before December 11, 2026 were matched in one pass over the archive.</p></div>
         </div>
       </div>
     </section>
@@ -126,7 +145,7 @@
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.12.0/dist/shell.js" defer></script>
-<script src="assets/js/briefing.js?v=20261116-ds07"></script>
+<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.14.0/dist/shell.js" defer></script>
+<script src="assets/js/briefing.js?v=20261211-trends"></script>
 </body>
 </html>

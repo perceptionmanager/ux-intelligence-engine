@@ -165,7 +165,8 @@
           "url": "https://rosenfeldmedia.com/starting-ux-researcher-must-watch-sessions/",
           "date": "2026-11-09"
         }
-      ]
+      ],
+      "questionId": "ai-research-analysis"
     },
     {
       "id": "leadership-mwjsir0d",
@@ -227,7 +228,8 @@
           "url": "https://www.lennysnewsletter.com/p/state-of-the-tech-job-market-late",
           "date": "2026-11-10"
         }
-      ]
+      ],
+      "questionId": "designer-role"
     },
     {
       "id": "tooling-mwjsipza",
@@ -301,7 +303,8 @@
           "url": "https://www.uxtigers.com/post/ux-roundup-20261109",
           "date": "2026-11-09"
         }
-      ]
+      ],
+      "questionId": "delegate-to-ai"
     }
   ]
 }

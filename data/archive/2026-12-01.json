@@ -150,7 +150,8 @@
           "url": "https://measuringu.com/do-ai-and-human-moderators-uncover-the-same-facts/?utm_source=rss&utm_medium=rss&utm_campaign=do-ai-and-human-moderators-uncover-the-same-facts",
           "date": "2026-11-17"
         }
-      ]
+      ],
+      "questionId": "ai-research-analysis"
     },
     {
       "id": "leadership-mx40be6w",
@@ -217,7 +218,8 @@
           "url": "https://uxdesign.cc/what-working-with-ai-is-doing-to-us-c0df05190b66?source=rss----138adf9c44c---4",
           "date": "2026-11-28"
         }
-      ]
+      ],
+      "questionId": "designer-role"
     },
     {
       "id": "tooling-mx40bfgw",
@@ -279,7 +281,8 @@
           "url": "https://www.uxtigers.com/post/ux-roundup-20261130",
           "date": "2026-11-30"
         }
-      ]
+      ],
+      "questionId": "delegate-to-ai"
     }
   ]
 }

@@ -150,7 +150,8 @@
           "url": "https://measuringu.com/do-ai-and-human-moderators-uncover-the-same-facts/?utm_source=rss&utm_medium=rss&utm_campaign=do-ai-and-human-moderators-uncover-the-same-facts",
           "date": "2026-11-17"
         }
-      ]
+      ],
+      "questionId": "ai-research-analysis"
     },
     {
       "id": "leadership-mx3ronrm",
@@ -219,7 +220,8 @@
           "url": "https://www.lennysnewsletter.com/p/first-principles-what-it-takes-to",
           "date": "2026-11-22"
         }
-      ]
+      ],
+      "questionId": "designer-role"
     }
   ]
 }

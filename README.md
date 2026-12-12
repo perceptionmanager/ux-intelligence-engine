@@ -14,9 +14,12 @@ assets/icons.svg, logos.svg  Copies of the design system's icon and footer-logo 
 assets/js/briefing.js      Renders data/briefings.json (textContent only)
 assets/img/                NN/g badge, self-hosted
 data/briefings.json        Latest run output (starts as "pending")
-data/archive/              Dated copy of every successful run
+data/archive/              Dated copy of every successful run; each briefing carries a questionId
+data/trends.json           Tracked questions by week, built from data/archive/ (feeds the trend chart)
 scripts/feeds.json         Publications to read — edit freely
-scripts/ingest.mjs         Pipeline: fetch → group → synthesize → validate → write
+scripts/questions.json     The tracked questions (fixed ids). Add one when a "new" question comes up twice
+scripts/ingest.mjs         Pipeline: fetch → group → synthesize → validate → tag → write → build trends
+scripts/build-trends.mjs   Rebuilds data/trends.json from the archive (also runs on its own)
 .github/workflows/ingest.yml  Runs Mondays 12:00 UTC, plus a manual button
 scripts/publish-data.sh    After the run commits to preview: fast-forwards main when only data/ changed
 vercel.json                No-cache header on data/ so new runs show immediately; short cache on css/js, 7 days on images
@@ -46,6 +49,17 @@ Local test without API calls: `npm ci && npm run ingest:dry` (fetches feeds only
 - The page shows the real run date, article count, and feed status, and flags the
   briefing as overdue if the last run is more than 9 days old.
 
+## Trend tracking
+
+After each run, Claude matches every briefing to one question in `scripts/questions.json`, or marks it `new`.
+Code keeps only known ids or `new`; anything else is stored as `null` and counts toward no question, and a failed
+tagging call never fails the run. `build-trends.mjs` groups the archive by week (Monday, Central time; the latest run
+wins when a week has two), keeps weeks with no run as gaps, and writes `data/trends.json`. The page shows the last
+12 weeks. Briefings from before 2026-12-11 were tagged in one pass over the archive.
+
+To add a question: append it to `scripts/questions.json` with a new id, then retag the archived briefings it covers
+(change their `questionId` from `new`) and run `node scripts/build-trends.mjs`.
+
 ## Known limits
 
 - Claude sees titles and RSS excerpts only, not full articles. The page says so.
@@ -54,7 +68,7 @@ Local test without API calls: `npm ci && npm run ingest:dry` (fetches feeds only
 ## Design system
 
 The header, mobile menu, footer and animated backdrop are the design system's page shell, loaded from
-`perceptionmanager/design-system@v0.12.0` (`tokens.css`, `components.css`, `shell.css`, `shell.js`), the same files
+`perceptionmanager/design-system@v0.14.0` (`tokens.css`, `components.css`, `shell.css`, `shell.js`), the same files
 the portfolio loads. Change them in the design system and bump the version here; don't restyle them in `site.css`.
 Markup reference: the design system's `docs/shell.md`.
 

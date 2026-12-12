@@ -162,7 +162,8 @@
           "url": "https://measuringu.com/chatgpt-vs-humans-for-coding-open-ended-responses-three-years-later/?utm_source=rss&utm_medium=rss&utm_campaign=chatgpt-vs-humans-for-coding-open-ended-responses-three-years-later",
           "date": "2026-09-30"
         }
-      ]
+      ],
+      "questionId": "synthetic-participants"
     },
     {
       "id": "leadership-muwv8in0",
@@ -229,7 +230,8 @@
           "url": "https://uxdesign.cc/the-feed-i-produce-myself-11e4192f394c?source=rss----138adf9c44c---4",
           "date": "2026-10-03"
         }
-      ]
+      ],
+      "questionId": "skill-erosion"
     },
     {
       "id": "tooling-muwv8ij8",
@@ -302,7 +304,8 @@
           "url": "https://uxplanet.org/gpt-6-1-sol-vs-claude-sonnet-5-5-i-tested-both-for-web-design-6612bc851872?source=rss----819cc2aaeee0---4",
           "date": "2026-09-30"
         }
-      ]
+      ],
+      "questionId": "delegate-to-ai"
     }
   ]
 }

@@ -163,7 +163,8 @@
           "url": "https://rosenfeldmedia.com/starting-ux-researcher-must-watch-sessions/",
           "date": "2026-11-09"
         }
-      ]
+      ],
+      "questionId": "synthetic-participants"
     },
     {
       "id": "leadership-mw9t0tfa",
@@ -231,7 +232,8 @@
           "url": "https://uxdesign.cc/five-pairs-of-hands-what-the-typesetters-can-teach-designers-about-ai-9d6b8e8c2285?source=rss----138adf9c44c---4",
           "date": "2026-11-09"
         }
-      ]
+      ],
+      "questionId": "designer-role"
     },
     {
       "id": "tooling-mw9t0t68",
@@ -292,7 +294,8 @@
           "url": "https://www.figma.com/blog/workflow-lab-build-with-code-on-the-canvas-using-the-figma-agent-and-code-layers/",
           "date": "2026-11-04"
         }
-      ]
+      ],
+      "questionId": "prototype-in-code"
     },
     {
       "id": "operations-mw9t0tm8",
@@ -354,7 +357,8 @@
           "url": "https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier",
           "date": "2026-11-08"
         }
-      ]
+      ],
+      "questionId": "ai-accountability"
     }
   ]
 }

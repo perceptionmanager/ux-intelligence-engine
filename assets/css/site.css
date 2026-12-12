@@ -1,7 +1,7 @@
 /* ==========================================================================
    UX Design Briefing — product stylesheet
    The page shell, layout (.pm-hero, .pm-section, .pm-split), cards, pills, status line, alerts and steps come
-   from the design system v0.6.0 (tokens.css, components.css, shell.css). This file holds only the briefing's
+   from the design system v0.14.0 (tokens.css, components.css, shell.css). This file holds only the briefing's
    own content: filters, briefing cards, positions, detail, sources and notices. Every value is a --pm-* token.
    ========================================================================== */
 @layer tokens, base, components, product;
@@ -69,5 +69,39 @@
   .pg-briefing .source-list li.down { color: var(--pm-color-text-tertiary); border-style: dashed }
   .pg-briefing .source-list a:hover { color: var(--pm-color-text-primary) }
   .pg-briefing main { padding-bottom: var(--pm-space-4) }
+
+  /* ---- trend chart: tracked questions by week. Chart colors are the design system's chart tokens (docs/charts.md):
+     series 1 for a tracked question, series 2 for a new one, track for a week it didn't come up, reference for a
+     week with no run. Laptop: one row per question, a column per week. Under 860px: each row stacks. ---- */
+  .pg-briefing .trend { margin-top: var(--pm-space-8); border-top: 1px solid var(--pm-color-chart-grid) }
+  .pg-briefing .trend-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--pm-space-24) auto; gap: var(--pm-space-4); align-items: center; padding: var(--pm-space-3) 0; border-bottom: 1px solid var(--pm-color-chart-grid) }
+  .pg-briefing .trend-label { display: flex; align-items: flex-start; gap: var(--pm-space-2) }
+  .pg-briefing .trend-q { font-size: var(--pm-type-body-size); line-height: var(--pm-font-line-height-snug); color: var(--pm-color-text-primary); max-width: 52ch }
+  .pg-briefing .trend-row[data-kind="new"] .trend-q { color: var(--pm-color-text-secondary) }
+  .pg-briefing .trend-count { font-size: var(--pm-type-small-size); color: var(--pm-color-text-secondary); white-space: nowrap }
+  .pg-briefing .trend-strip { display: grid; grid-auto-flow: column; grid-auto-columns: var(--pm-space-10); align-items: center; justify-items: center }
+  .pg-briefing .trend-dot { display: inline-block; width: var(--pm-space-3); height: var(--pm-space-3); border-radius: var(--pm-radius-full); box-sizing: border-box; flex: none }
+  .pg-briefing .trend-dot[data-state="hit"] { background: var(--pm-color-chart-series-1) }
+  .pg-briefing .trend-dot[data-state="new"] { background: var(--pm-color-chart-series-2) }
+  .pg-briefing .trend-dot[data-state="miss"] { background: var(--pm-color-chart-track) }
+  .pg-briefing .trend-dot[data-state="norun"] { border: 1px dashed var(--pm-color-chart-reference) }
+  .pg-briefing .trend-head { padding: var(--pm-space-2) 0; color: var(--pm-color-text-tertiary) }
+  .pg-briefing .trend-head .trend-count { color: var(--pm-color-text-tertiary) }
+  .pg-briefing .trend-week { display: flex; flex-direction: column; align-items: center; font-size: var(--pm-type-caption-size); line-height: var(--pm-font-line-height-snug) }
+  .pg-briefing .trend-week__m { min-height: 1lh; color: var(--pm-color-text-secondary) }
+  .pg-briefing .trend-legend { list-style: none; margin: var(--pm-space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--pm-space-2) var(--pm-space-6); font-size: var(--pm-type-small-size); color: var(--pm-color-text-secondary) }
+  .pg-briefing .trend-legend li { display: inline-flex; align-items: center; gap: var(--pm-space-2) }
+  .pg-briefing .trend-axis { display: none }
+  @media (max-width: 860px) {
+    .pg-briefing .trend-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--pm-space-3) var(--pm-space-4); padding: var(--pm-space-4) 0 }
+    .pg-briefing .trend-row .trend-strip { grid-column: 1 / -1; grid-auto-columns: 1fr }
+    .pg-briefing .trend-head { display: none }
+    .pg-briefing .trend-axis { display: block; margin-top: var(--pm-space-3) }
+  }
+
+  /* the briefing card's link to the chart: "Recurring question: 5 of 8 weeks" or "New question this week" */
+  .pg-briefing .briefing-trend { display: inline-flex; align-items: center; gap: var(--pm-space-2) }
+  .pg-briefing .briefing-trend::before { content: ""; width: var(--pm-space-2); height: var(--pm-space-2); border-radius: var(--pm-radius-full); background: var(--pm-color-chart-series-1) }
+  .pg-briefing .briefing-trend[data-kind="new"]::before { background: var(--pm-color-chart-series-2) }
 
 }
