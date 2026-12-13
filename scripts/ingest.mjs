@@ -2,7 +2,10 @@
 // 1. Pull recent articles from the RSS/Atom feeds in feeds.json
 // 2. Ask Claude to group them by a shared practical question (≥2 outlets per theme)
 // 3. Ask Claude to write one briefing per theme from titles + excerpts only
-// 4. Write data/briefings.json (+ a dated archive copy) with real run metadata
+//    Each briefing gets a scenario setting from settings.json (varied by code); generic scenarios and
+//    excerpt-length caveats are rejected in code
+// 4. Ask Claude to match each briefing to a tracked question in questions.json (or mark it "new")
+// 5. Write data/briefings.json (+ a dated archive copy) with real run metadata, then rebuild data/trends.json
 //
 // Fails loudly (exit 1, nothing written) if too few feeds respond or no briefing
 // survives validation, so the previous briefing stays live instead of a broken one.
@@ -11,6 +14,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
+import { buildTrends } from './build-trends.mjs';
 
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
 const API_KEY = process.env.ANTHROPIC_API_KEY;
@@ -161,7 +165,8 @@ Respond with JSON only:
 {
   "title": "plain headline, max 9 words, sentence case",
   "dek": "one sentence: the decision practitioners are facing",
-  "scenario": "two sentences: a hypothetical situation a team at a large company might face. Do not name real companies.",
+  "setting": "the id of the setting your scenario uses",
+  "scenario": "two sentences: a hypothetical situation in the given setting. Name the role involved and the specific workflow or tool. Do not name real companies.",
   "relation": "disagree" or "emphasis",
   "positions": [
     {"label": "2-5 word name for the stance", "summary": "one or two sentences", "ids": ["a3"]},
@@ -169,12 +174,55 @@ Respond with JSON only:
   ],
   "context": "two or three sentences of background",
   "steps": [{"label": "2-4 words", "text": "one sentence"}, {"label": "...", "text": "..."}, {"label": "...", "text": "..."}],
-  "caveat": "one sentence on what these sources don't settle or don't cover"
+  "caveat": "one sentence naming one specific limit of these sources, or null"
 }
+
+Scenario: use the setting given with the articles. Never write "a large retailer", "a large company" or any other
+generic organization. If the given setting doesn't fit the question, use the closest setting from the list and return its id.
+
+Caveat: the page already tells readers these briefings are built from excerpts. Never say the excerpts are short,
+brief, partial or limited. Name one specific limit instead: a source is a vendor or has a stake in the answer; the
+evidence is one anecdote, one company or one study; the positions were never tested against each other; or the
+sources only cover one kind of team or product. If there is no specific limit, return null.
 
 Use "disagree" only when the excerpts show articles taking opposing views; otherwise use "emphasis".
 Each position must cite at least one id from the provided list, and the two positions must cite different articles.
 If the articles don't support a coherent briefing, respond with {"skip": true}.`;
+
+const TAG_SYSTEM = `You match weekly UX briefings to a fixed list of tracked questions.
+You receive the tracked questions (id: question) and the briefings (index, title, decision).
+For each briefing, pick the one tracked question it addresses at its core.
+If none fits closely, use "new". Do not stretch a question to cover a briefing; "new" is a normal answer.
+
+Respond with JSON only:
+{"tags":[{"i":0,"questionId":"one of the ids, or new"}]}`;
+
+// Tagging never fails the run: a briefing that can't be tagged keeps questionId null and counts toward no question.
+export function applyTags(briefings, tags, questions) {
+  const ids = new Set(questions.map((q) => q.id));
+  const byIndex = new Map((Array.isArray(tags) ? tags : []).map((t) => [t?.i, t?.questionId]));
+  return briefings.map((b, i) => {
+    const q = byIndex.get(i);
+    return { ...b, questionId: ids.has(q) || q === 'new' ? q : null };
+  });
+}
+
+// ── Scenario settings and caveat checks ─────────────────────────
+// The code assigns each briefing a setting (scripts/settings.json), different within a run and not used the week
+// before, so scenarios can't drift back to one generic default. Generic organizations and excerpt-length caveats are
+// rejected in code, not just discouraged in the prompt.
+
+export const GENERIC_ORG = /\b(?:a|an|the)\s+(?:large|big|major|global|mid-?sized?)\s+(?:retailer|company|companies|enterprise|organi[sz]ation|corporation|firm|business|software company|tech company)\b/i;
+export const THIN_CAVEAT = /\b(?:excerpts?|sources?|snippets?)\b[^.;]{0,30}?\b(?:are|is|were|was)\s+(?:very\s+|too\s+)?(?:short|brief|partial|limited|thin)\b|^(?:these|the)\s+(?:are\s+)?(?:short|brief|partial)\s+excerpts\b/i;
+
+// Pick one setting per theme: no repeats in a run, and last week's settings only if the list runs out
+export function pickSettings(n, settings, lastWeek = [], rand = Math.random) {
+  const shuffle = (a) => a.map((x) => [rand(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const recent = new Set(lastWeek);
+  return [...shuffle(settings.filter((s) => !recent.has(s.id))), ...shuffle(settings.filter((s) => recent.has(s.id)))].slice(0, n);
+}
+
+const fmtSetting = (s) => `${s.id}: ${s.setting} (${s.examples})`;
 
 const fmtItem = (it) => `[${it.id}] ${it.outlet} · ${new Date(it.time).toISOString().slice(0, 10)}\nTitle: ${it.title}\nExcerpt: ${it.excerpt || '(none)'}`;
 
@@ -182,13 +230,14 @@ const fmtItem = (it) => `[${it.id}] ${it.outlet} · ${new Date(it.time).toISOStr
 
 const str = (v, max = 600) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 
-export function validateBriefing(b, theme, byId) {
+export function validateBriefing(b, theme, byId, settingIds, { allowNoScenario = false } = {}) {
   if (!b) throw new Error('empty response');
   if (b.skip) throw new Error('Claude declined: the excerpts did not support a coherent briefing');
   const allowed = new Set(theme.ids);
   const fail = (why) => { throw new Error(why); };
 
-  for (const [k, max] of [['title', 90], ['dek', 300], ['scenario', 500], ['context', 700], ['caveat', 300]]) {
+  const noScenario = allowNoScenario && b.scenario == null;
+  for (const [k, max] of [['title', 90], ['dek', 300], ...(noScenario ? [] : [['scenario', 500]]), ['context', 700]]) {
     if (!str(b[k], max)) fail(`field "${k}" missing or over ${max} chars`);
   }
   if (!['disagree', 'emphasis'].includes(b.relation)) fail(`invalid relation "${b.relation}"`);
@@ -205,6 +254,9 @@ export function validateBriefing(b, theme, byId) {
   const [a, c] = b.positions.map((p) => new Set(p.ids));
   if ([...a].every((id) => c.has(id)) && [...c].every((id) => a.has(id))) fail('both positions cite the same articles');
 
+  if (b.caveat != null && !str(b.caveat, 300)) fail('field "caveat" must be one sentence or null');
+  if (!noScenario && GENERIC_ORG.test(b.scenario)) fail('scenario uses a generic organization');
+
   const outletsFor = (ids) => [...new Set(ids.map((id) => byId.get(id).outlet))];
   return {
     id: `${theme.category}-${Date.now().toString(36)}`,
@@ -212,12 +264,13 @@ export function validateBriefing(b, theme, byId) {
     categoryLabel: CATEGORIES[theme.category],
     title: b.title.trim(),
     dek: b.dek.trim(),
-    scenario: b.scenario.trim(),
+    setting: !noScenario && settingIds?.has(b.setting) ? b.setting : null,
+    scenario: noScenario ? null : b.scenario.trim(),
     relation: b.relation,
     positions: b.positions.map((p) => ({ label: p.label.trim(), summary: p.summary.trim(), outlets: outletsFor(p.ids) })),
     context: b.context.trim(),
     steps: b.steps.map((s) => ({ label: s.label.trim(), text: s.text.trim() })),
-    caveat: b.caveat.trim(),
+    caveat: b.caveat == null || THIN_CAVEAT.test(b.caveat) ? null : b.caveat.trim(),
     sources: theme.ids.map((id) => byId.get(id)).map(({ outlet, title, url, time }) => ({
       outlet, title, url, date: new Date(time).toISOString().slice(0, 10),
     })),
@@ -281,12 +334,34 @@ async function main() {
   const finalThemes = validThemes.filter((t) => !seenCat.has(t.category) && seenCat.add(t.category));
   console.log(`Themes: ${finalThemes.length} passed validation (${themes.length} proposed)`);
 
-  const synth = await Promise.allSettled(
-    finalThemes.map((t) =>
-      claude(SYNTH_SYSTEM, `Shared question: ${t.question}\n\nArticles:\n\n${t.ids.map((id) => fmtItem(byId.get(id))).join('\n\n')}`, 1800)
-        .then((b) => validateBriefing(b, t, byId))
-    )
-  );
+  const settings = JSON.parse(await readFile(new URL('scripts/settings.json', ROOT), 'utf8'));
+  const settingIds = new Set(settings.map((s) => s.id));
+  let lastWeek = [];
+  try {
+    lastWeek = JSON.parse(await readFile(new URL('data/briefings.json', ROOT), 'utf8')).briefings.map((b) => b.setting).filter(Boolean);
+  } catch { /* first run, or no settings recorded yet */ }
+  const assigned = pickSettings(finalThemes.length, settings, lastWeek);
+
+  // One retry when the scenario comes back generic; any other validation failure drops the briefing as before
+  const synthOne = async (t, setting) => {
+    const user = `Shared question: ${t.question}\n\nSetting for the scenario: ${fmtSetting(setting)}\n` +
+      `Other settings, only if this one doesn't fit:\n${settings.filter((s) => s.id !== setting.id).map(fmtSetting).join('\n')}\n\n` +
+      `Articles:\n\n${t.ids.map((id) => fmtItem(byId.get(id))).join('\n\n')}`;
+    try {
+      return validateBriefing(await claude(SYNTH_SYSTEM, user, 1800), t, byId, settingIds);
+    } catch (err) {
+      if (!/generic organization/.test(err.message)) throw err;
+      console.warn(`  ↻ ${t.category}: generic scenario, asking once more`);
+      const b = await claude(SYNTH_SYSTEM, user + `\n\nYour last scenario named a generic organization. Set it in ${setting.setting}, with a named role and workflow.`, 1800);
+      // still generic: publish the briefing without a scenario rather than with a generic one
+      if (b && typeof b.scenario === 'string' && GENERIC_ORG.test(b.scenario)) {
+        console.warn(`  ✗ ${t.category}: scenario still generic, published without one`);
+        b.scenario = null;
+      }
+      return validateBriefing(b, t, byId, settingIds, { allowNoScenario: true });
+    }
+  };
+  const synth = await Promise.allSettled(finalThemes.map((t, i) => synthOne(t, assigned[i])));
 
   const briefings = synth
     .map((r, i) => {
@@ -304,6 +379,18 @@ async function main() {
 
   if (briefings.length === 0) throw new Error('No briefing passed validation. Keeping the previous briefing.');
 
+  const questions = JSON.parse(await readFile(new URL('scripts/questions.json', ROOT), 'utf8'));
+  let tagged;
+  try {
+    const { tags } = await claude(TAG_SYSTEM,
+      `Tracked questions:\n${questions.map((q) => `${q.id}: ${q.question}`).join('\n')}\n\nBriefings:\n${briefings.map((b, i) => `${i}. ${b.title}: ${b.dek}`).join('\n')}`, 500);
+    tagged = applyTags(briefings, tags, questions);
+  } catch (err) {
+    console.warn(`  ✗ tagging failed, briefings left untagged: ${err.message}`);
+    tagged = applyTags(briefings, [], questions);
+  }
+  tagged.forEach((b) => console.log(`  → ${b.questionId ?? 'untagged'}: ${b.title}`));
+
   const out = {
     status: 'ok',
     generatedAt: new Date().toISOString(),
@@ -311,7 +398,7 @@ async function main() {
     lookbackDays: LOOKBACK_DAYS,
     articlesScanned: items.length,
     feeds: feedStatus,
-    briefings,
+    briefings: tagged,
   };
 
   const json = JSON.stringify(out, null, 2) + '\n';
@@ -319,6 +406,7 @@ async function main() {
   await writeFile(new URL('data/briefings.json', ROOT), json);
   await writeFile(new URL(`data/archive/${out.generatedAt.slice(0, 10)}.json`, ROOT), json);
   console.log(`Wrote ${briefings.length} briefings.`);
+  await buildTrends();
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

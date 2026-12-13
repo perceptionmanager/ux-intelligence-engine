@@ -1,0 +1,236 @@
+{
+  "generatedAt": "2026-12-12T05:47:58.952Z",
+  "timeZone": "America/Chicago",
+  "questions": [
+    {
+      "id": "synthetic-participants",
+      "question": "Can AI or synthetic participants stand in for real users?"
+    },
+    {
+      "id": "ai-research-analysis",
+      "question": "Where should AI help with research analysis and moderation, and where must people judge?"
+    },
+    {
+      "id": "delegate-to-ai",
+      "question": "Which design work should go to AI or agents, and which stays with designers?"
+    },
+    {
+      "id": "designer-role",
+      "question": "What do designers own once AI handles execution: judgment, or building?"
+    },
+    {
+      "id": "prototype-in-code",
+      "question": "Should designers prototype in code, and can AI code tools reach production quality?"
+    },
+    {
+      "id": "systems-for-ai",
+      "question": "How should design systems change when AI and agents use them?"
+    },
+    {
+      "id": "ai-accountability",
+      "question": "Who is accountable for quality when AI drafts or ships the work?"
+    },
+    {
+      "id": "skill-erosion",
+      "question": "Is AI eroding designers' core skills?"
+    }
+  ],
+  "weeks": [
+    {
+      "week": "2026-10-05",
+      "run": true,
+      "generatedAt": "2026-10-06T16:01:06.080Z",
+      "briefings": [
+        {
+          "questionId": "synthetic-participants",
+          "title": "Synthetic users: useful for ideas, unproven for measurement",
+          "category": "discovery"
+        },
+        {
+          "questionId": "skill-erosion",
+          "title": "Is AI quietly eroding designers' core skills?",
+          "category": "leadership"
+        },
+        {
+          "questionId": "delegate-to-ai",
+          "title": "Handing craft to AI: vendor claims versus tests",
+          "category": "tooling"
+        }
+      ]
+    },
+    {
+      "week": "2026-10-12",
+      "run": true,
+      "generatedAt": "2026-10-12T21:00:02.922Z",
+      "briefings": [
+        {
+          "questionId": "ai-research-analysis",
+          "title": "Where AI helps UX research, and where not",
+          "category": "discovery"
+        },
+        {
+          "questionId": "systems-for-ai",
+          "title": "Naming conventions or an agent for system upkeep",
+          "category": "systems"
+        },
+        {
+          "questionId": "delegate-to-ai",
+          "title": "Delegating design work to agents: where limits appear",
+          "category": "tooling"
+        },
+        {
+          "questionId": "ai-accountability",
+          "title": "Automate less, and design oversight people can sustain",
+          "category": "operations"
+        }
+      ]
+    },
+    {
+      "week": "2026-10-19",
+      "run": false,
+      "briefings": []
+    },
+    {
+      "week": "2026-10-26",
+      "run": false,
+      "briefings": []
+    },
+    {
+      "week": "2026-11-02",
+      "run": true,
+      "generatedAt": "2026-11-04T01:14:16.835Z",
+      "briefings": [
+        {
+          "questionId": "synthetic-participants",
+          "title": "AI in user research: stand-in or support?",
+          "category": "discovery"
+        },
+        {
+          "questionId": "designer-role",
+          "title": "UX scope when AI reshapes software building",
+          "category": "leadership"
+        },
+        {
+          "questionId": "systems-for-ai",
+          "title": "Design systems as context for AI agents",
+          "category": "systems"
+        },
+        {
+          "questionId": "prototype-in-code",
+          "title": "Prototyping with AI and code versus canvas",
+          "category": "tooling"
+        }
+      ]
+    },
+    {
+      "week": "2026-11-09",
+      "run": true,
+      "generatedAt": "2026-11-09T21:59:47.696Z",
+      "briefings": [
+        {
+          "questionId": "synthetic-participants",
+          "title": "Should AI replace researchers or assist them?",
+          "category": "discovery"
+        },
+        {
+          "questionId": "designer-role",
+          "title": "Widen your scope or deepen your judgment",
+          "category": "leadership"
+        },
+        {
+          "questionId": "prototype-in-code",
+          "title": "Getting production-quality design from AI code tools",
+          "category": "tooling"
+        },
+        {
+          "questionId": "ai-accountability",
+          "title": "Who defines quality when AI builds the product",
+          "category": "operations"
+        }
+      ]
+    },
+    {
+      "week": "2026-11-16",
+      "run": true,
+      "generatedAt": "2026-11-16T21:43:27.251Z",
+      "briefings": [
+        {
+          "questionId": "ai-research-analysis",
+          "title": "Automate the counting, keep the judgment human",
+          "category": "discovery"
+        },
+        {
+          "questionId": "designer-role",
+          "title": "Designers weigh building code against shifting hiring",
+          "category": "leadership"
+        },
+        {
+          "questionId": "delegate-to-ai",
+          "title": "Where designers should still hold the pen",
+          "category": "tooling"
+        }
+      ]
+    },
+    {
+      "week": "2026-11-23",
+      "run": true,
+      "generatedAt": "2026-11-23T23:29:37.322Z",
+      "briefings": [
+        {
+          "questionId": "synthetic-participants",
+          "title": "AI in user research: real participants versus synthetic ones",
+          "category": "discovery"
+        },
+        {
+          "questionId": "prototype-in-code",
+          "title": "When the prototype arrives before the requirements",
+          "category": "tooling"
+        }
+      ]
+    },
+    {
+      "week": "2026-11-30",
+      "run": true,
+      "generatedAt": "2026-12-01T01:17:05.168Z",
+      "briefings": [
+        {
+          "questionId": "ai-research-analysis",
+          "title": "AI in research: moderate, but synthesize by hand",
+          "category": "discovery"
+        },
+        {
+          "questionId": "designer-role",
+          "title": "Designers after execution: judge, or build?",
+          "category": "leadership"
+        },
+        {
+          "questionId": "delegate-to-ai",
+          "title": "Where designers should hand work to AI",
+          "category": "tooling"
+        }
+      ]
+    },
+    {
+      "week": "2026-12-07",
+      "run": true,
+      "generatedAt": "2026-12-08T01:26:45.958Z",
+      "briefings": [
+        {
+          "questionId": "new",
+          "title": "Stage-based methods or continuous discovery habits",
+          "category": "discovery"
+        },
+        {
+          "questionId": "new",
+          "title": "Communicating under shifting priorities: clarity down, brevity up",
+          "category": "leadership"
+        },
+        {
+          "questionId": "delegate-to-ai",
+          "title": "Delegate by verifiability or by accountability?",
+          "category": "tooling"
+        }
+      ]
+    }
+  ]
+}

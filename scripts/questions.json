@@ -1,0 +1,10 @@
+[
+  { "id": "synthetic-participants", "question": "Can AI or synthetic participants stand in for real users?" },
+  { "id": "ai-research-analysis", "question": "Where should AI help with research analysis and moderation, and where must people judge?" },
+  { "id": "delegate-to-ai", "question": "Which design work should go to AI or agents, and which stays with designers?" },
+  { "id": "designer-role", "question": "What do designers own once AI handles execution: judgment, or building?" },
+  { "id": "prototype-in-code", "question": "Should designers prototype in code, and can AI code tools reach production quality?" },
+  { "id": "systems-for-ai", "question": "How should design systems change when AI and agents use them?" },
+  { "id": "ai-accountability", "question": "Who is accountable for quality when AI drafts or ships the work?" },
+  { "id": "skill-erosion", "question": "Is AI eroding designers' core skills?" }
+]

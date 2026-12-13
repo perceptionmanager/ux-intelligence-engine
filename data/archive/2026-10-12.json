@@ -171,7 +171,8 @@
           "url": "https://www.uxtigers.com/post/ux-roundup-20261009",
           "date": "2026-10-09"
         }
-      ]
+      ],
+      "questionId": "ai-research-analysis"
     },
     {
       "id": "systems-mv5qk1k6",
@@ -226,7 +227,8 @@
           "url": "https://www.figma.com/blog/figma-agent-and-design-systems/",
           "date": "2026-10-06"
         }
-      ]
+      ],
+      "questionId": "systems-for-ai"
     },
     {
       "id": "tooling-mv5qk4x6",
@@ -294,7 +296,8 @@
           "url": "https://uxplanet.org/claude-haiku-5-5-is-the-ultimate-junior-designer-f8567a2d9697?source=rss----819cc2aaeee0---4",
           "date": "2026-10-08"
         }
-      ]
+      ],
+      "questionId": "delegate-to-ai"
     },
     {
       "id": "operations-mv5qk1qw",
@@ -355,7 +358,8 @@
           "url": "https://rosenfeldmedia.com/read-the-first-chapter-of-what-your-machines-should-do/",
           "date": "2026-10-08"
         }
-      ]
+      ],
+      "questionId": "ai-accountability"
     }
   ]
 }
