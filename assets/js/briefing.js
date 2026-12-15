@@ -51,7 +51,7 @@
     const outletCount = new Set(sources.map((s) => s.outlet)).size;
 
     const toggle = el('button', { class: 'pm-btn pm-btn--ghost', type: 'button', 'aria-expanded': 'false', 'aria-controls': detailId, text: 'Show context and next steps' });
-    const detail = el('div', { class: 'detail', id: detailId, hidden: true },
+    const detail = el('div', { class: 'detail pm-prose', id: detailId, hidden: true },
       el('div', {}, el('h4', { text: 'Context' }), el('p', { text: b.context })),
       el('div', {}, el('h4', { text: 'What to try' }),
         el('ol', { class: 'steps' }, (b.steps || []).map((s) =>
@@ -245,7 +245,7 @@
   }
 
   function notice(title, body) {
-    feedEl.replaceChildren(el('div', { class: 'notice' }, el('h2', { text: title }), el('p', { text: body })));
+    feedEl.replaceChildren(el('div', { class: 'pm-empty' }, el('h2', { class: 'pm-empty__title', text: title }), el('p', { text: body })));
   }
 
   async function load() {

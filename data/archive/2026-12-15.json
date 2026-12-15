@@ -1,0 +1,217 @@
+{
+  "status": "ok",
+  "generatedAt": "2026-12-15T09:37:01.063Z",
+  "model": "claude-sonnet-5-5",
+  "lookbackDays": 14,
+  "articlesScanned": 53,
+  "feeds": [
+    {
+      "name": "NN/g",
+      "site": "https://www.nngroup.com",
+      "ok": true,
+      "articles": 7
+    },
+    {
+      "name": "UX Tigers (Jakob Nielsen)",
+      "site": "https://www.uxtigers.com",
+      "ok": true,
+      "articles": 6
+    },
+    {
+      "name": "Smashing Magazine",
+      "site": "https://www.smashingmagazine.com",
+      "ok": true,
+      "articles": 4
+    },
+    {
+      "name": "UX Collective",
+      "site": "https://uxdesign.cc",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "A List Apart",
+      "site": "https://alistapart.com",
+      "ok": true,
+      "articles": 0
+    },
+    {
+      "name": "Lenny's Newsletter",
+      "site": "https://www.lennysnewsletter.com",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "Product Talk",
+      "site": "https://www.producttalk.org",
+      "ok": true,
+      "articles": 3
+    },
+    {
+      "name": "SVPG",
+      "site": "https://www.svpg.com",
+      "ok": true,
+      "articles": 0
+    },
+    {
+      "name": "MeasuringU",
+      "site": "https://measuringu.com",
+      "ok": false,
+      "articles": 0,
+      "error": "HTTP 403"
+    },
+    {
+      "name": "Rosenfeld Media",
+      "site": "https://rosenfeldmedia.com",
+      "ok": false,
+      "articles": 0,
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "name": "UXmatters",
+      "site": "https://www.uxmatters.com",
+      "ok": true,
+      "articles": 0
+    },
+    {
+      "name": "Brad Frost",
+      "site": "https://bradfrost.com",
+      "ok": true,
+      "articles": 3
+    },
+    {
+      "name": "Figma Blog",
+      "site": "https://www.figma.com/blog",
+      "ok": true,
+      "articles": 6
+    },
+    {
+      "name": "UX Planet",
+      "site": "https://uxplanet.org",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "Prototypr",
+      "site": "https://blog.prototypr.io",
+      "ok": true,
+      "articles": 0
+    }
+  ],
+  "briefings": [
+    {
+      "id": "leadership-mxoic8xl",
+      "category": "leadership",
+      "categoryLabel": "Design leadership",
+      "title": "Clarity first, or a full management toolkit?",
+      "dek": "When priorities keep shifting, should a leader concentrate on giving the team clarity, or work through a broader self-assessment of management skills?",
+      "setting": "b2b-saas",
+      "scenario": "A design manager at a B2B software company is leading a team on an admin console permissions redesign while the roadmap, org chart and tooling all shift in the same quarter. She has to decide whether to spend her limited time writing down what the team is and isn't doing this quarter, or to audit her own management gaps in areas like coaching, strategy and delegation.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Clarity is the core debt",
+          "summary": "Two product leadership voices, reflecting on the end of annual planning, name one thing leaders owe their teams amid constant change: clarity. The implication is that other skills matter less if people can't tell where they stand.",
+          "outlets": [
+            "Product Talk"
+          ]
+        },
+        {
+          "label": "Assess the whole skill set",
+          "summary": "This piece offers a nine-sentence framework for judging a manager's skills, strategies and outlook. It treats good management as a set of abilities to check against, not a single obligation.",
+          "outlets": [
+            "Lenny's Newsletter"
+          ]
+        }
+      ],
+      "context": "Both pieces appeared within about a week of each other, at the point in the year when many teams finish planning and managers face the next round of changes. One answers what leaders owe their teams. The other answers how to tell whether you are managing well. They address different questions, so they do not conflict.",
+      "steps": [
+        {
+          "label": "Write the clarity brief",
+          "text": "Before the next planning cycle ends, put in writing what your team is focused on, what it is dropping, and what is still undecided."
+        },
+        {
+          "label": "Then audit yourself",
+          "text": "Use a broader framework such as the Management Prism to find which skills you are neglecting once the team knows where it stands."
+        },
+        {
+          "label": "Recheck after changes",
+          "text": "When priorities move again, revisit the written brief first and reserve the wider assessment for a calmer point."
+        }
+      ],
+      "caveat": "The two sources were never set against each other and answer different questions, and the framework's actual nine statements aren't visible here, so how it treats clarity is unknown.",
+      "sources": [
+        {
+          "outlet": "Product Talk",
+          "title": "Clarity - All Things Product Podcast with Teresa Torres & Petra Wille",
+          "url": "https://www.producttalk.org/clarity-all-things-product-podcast-with-teresa-torres-petra-wille/",
+          "date": "2026-12-01"
+        },
+        {
+          "outlet": "Lenny's Newsletter",
+          "title": "The management training you never got",
+          "url": "https://www.lennysnewsletter.com/p/the-management-training-you-never",
+          "date": "2026-12-08"
+        }
+      ],
+      "questionId": "new"
+    },
+    {
+      "id": "systems-mxoic77m",
+      "category": "systems",
+      "categoryLabel": "Design systems",
+      "title": "Keeping design systems intact under AI agents",
+      "dek": "Teams must decide whether to fix the documentation agents read, or to check the code agents produce, or to do both.",
+      "setting": "manufacturing",
+      "scenario": "A design system lead at a manufacturer maintains the component library behind the supplier onboarding portal and the master data request forms. Engineers now let coding agents build new screens from the docs, and the lead has to decide whether to rewrite the pages or audit the output first.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Fix the docs first",
+          "summary": "Agents behave differently from human readers, and a large set of test runs shows where they fail on documentation pages. The changes that matter are on the page itself, so the docs are where to start.",
+          "outlets": [
+            "Smashing Magazine"
+          ]
+        },
+        {
+          "label": "Guard the generated output",
+          "summary": "Generated code can look correct while losing the links to the system's components that keep it maintainable. The work is making sure the agent uses components as intended, so drift gets caught in the output.",
+          "outlets": [
+            "Figma Blog"
+          ]
+        }
+      ],
+      "context": "Design system documentation was written for people browsing and skimming, and agents now read it as input for generating production code. Two failure points follow: the agent may misread the docs, or it may produce code that looks right but quietly breaks from the system. The two articles address these two points from different directions.",
+      "steps": [
+        {
+          "label": "Sample agent runs",
+          "text": "Have an agent build a few real screens, such as a supplier intake form, from your current docs and note where it goes wrong."
+        },
+        {
+          "label": "Revise failing pages",
+          "text": "Rewrite the documentation pages the agent misread, working from the failures you saw rather than a general style guide."
+        },
+        {
+          "label": "Review for drift",
+          "text": "Check the generated code for components that are rebuilt by hand or disconnected from the library, even when the screen looks correct."
+        }
+      ],
+      "caveat": "The Figma piece comes from a design tool vendor with a stake in how agents use components, and the Smashing evidence is one author's runs, so neither has been tested against the other.",
+      "sources": [
+        {
+          "outlet": "Smashing Magazine",
+          "title": "How To Make Your Design System Documentation AI-Ready",
+          "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
+          "date": "2026-12-08"
+        },
+        {
+          "outlet": "Figma Blog",
+          "title": "How to prevent drift in your design system",
+          "url": "https://www.figma.com/blog/how-to-prevent-drift-in-your-design-system/",
+          "date": "2026-12-03"
+        }
+      ],
+      "questionId": "systems-for-ai"
+    }
+  ]
+}

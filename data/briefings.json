@@ -1,27 +1,27 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-08T01:26:45.958Z",
+  "generatedAt": "2026-12-15T09:37:01.063Z",
   "model": "claude-sonnet-5-5",
   "lookbackDays": 14,
-  "articlesScanned": 49,
+  "articlesScanned": 53,
   "feeds": [
     {
       "name": "NN/g",
       "site": "https://www.nngroup.com",
       "ok": true,
-      "articles": 5
+      "articles": 7
     },
     {
       "name": "UX Tigers (Jakob Nielsen)",
       "site": "https://www.uxtigers.com",
       "ok": true,
-      "articles": 7
+      "articles": 6
     },
     {
       "name": "Smashing Magazine",
       "site": "https://www.smashingmagazine.com",
       "ok": true,
-      "articles": 2
+      "articles": 4
     },
     {
       "name": "UX Collective",
@@ -45,7 +45,7 @@
       "name": "Product Talk",
       "site": "https://www.producttalk.org",
       "ok": true,
-      "articles": 4
+      "articles": 3
     },
     {
       "name": "SVPG",
@@ -63,8 +63,9 @@
     {
       "name": "Rosenfeld Media",
       "site": "https://rosenfeldmedia.com",
-      "ok": true,
-      "articles": 1
+      "ok": false,
+      "articles": 0,
+      "error": "The operation was aborted due to timeout"
     },
     {
       "name": "UXmatters",
@@ -82,7 +83,7 @@
       "name": "Figma Blog",
       "site": "https://www.figma.com/blog",
       "ok": true,
-      "articles": 3
+      "articles": 6
     },
     {
       "name": "UX Planet",
@@ -99,113 +100,46 @@
   ],
   "briefings": [
     {
-      "id": "discovery-mxe0qq9y",
-      "category": "discovery",
-      "categoryLabel": "Product discovery",
-      "title": "Stage-based methods or continuous discovery habits",
-      "dek": "Teams must decide whether to pick research methods by product stage or to run small, ongoing discovery cycles.",
-      "scenario": "A product organization at a large company has a research team that takes requests and picks a method for each project phase. Product trios on several teams want to talk to customers every week instead, and leaders must decide which model to fund.",
-      "relation": "emphasis",
-      "positions": [
-        {
-          "label": "Match methods to stage",
-          "summary": "The NN/g material organizes research by product development stage (Discover, Explore, Test, Listen) and offers a guide for choosing activities within each. It also treats usability testing as a skill anyone on a product team can pick up, which makes the stage-by-method view usable beyond specialists.",
-          "outlets": [
-            "NN/g"
-          ]
-        },
-        {
-          "label": "Small, ongoing cycles",
-          "summary": "The Product Talk book club centers on Continuous Discovery Habits and its closing chapters on managing discovery cycles, showing work, starting small, and iterating. The emphasis is on building a continuing practice rather than choosing a method for each phase.",
-          "outlets": [
-            "Product Talk"
-          ]
-        }
-      ],
-      "context": "Both sources aim to make research routine for product teams, and neither excerpt rejects the other's approach. One offers a map of methods by stage; the other is about habits and rhythm. The question is mostly how to structure the work, not whether to do it.",
-      "steps": [
-        {
-          "label": "Map current practice",
-          "text": "List which research your teams already do, and note whether it is tied to a project stage or happens on a regular cadence."
-        },
-        {
-          "label": "Pair the approaches",
-          "text": "Try a stage-based method guide for choosing techniques alongside a small weekly discovery routine on one team."
-        },
-        {
-          "label": "Review what changed",
-          "text": "After a few cycles, compare how decisions were informed under each approach and adjust the mix."
-        }
-      ],
-      "caveat": "The excerpts are short and do not compare the two approaches directly, so they give no evidence on which produces better outcomes or fits particular team sizes.",
-      "sources": [
-        {
-          "outlet": "NN/g",
-          "title": "UX Research Cheat Sheet",
-          "url": "https://www.nngroup.com/articles/ux-research-cheat-sheet/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-          "date": "2026-12-04"
-        },
-        {
-          "outlet": "NN/g",
-          "title": "Usability Testing 101",
-          "url": "https://www.nngroup.com/articles/usability-testing-101/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-          "date": "2026-11-27"
-        },
-        {
-          "outlet": "Product Talk",
-          "title": "Chs. 14 & 15: Start Small and Iterate",
-          "url": "https://www.producttalk.org/chs-14-15-start-small-and-iterate/",
-          "date": "2026-12-07"
-        },
-        {
-          "outlet": "Product Talk",
-          "title": "Chs. 12 & 13: Managing Discovery Cycles & Showing Your Work",
-          "url": "https://www.producttalk.org/chs-12-13-managing-discovery-cycles-showing-your-work/",
-          "date": "2026-11-30"
-        }
-      ],
-      "questionId": "new"
-    },
-    {
-      "id": "leadership-mxe0qs30",
+      "id": "leadership-mxoic8xl",
       "category": "leadership",
       "categoryLabel": "Design leadership",
-      "title": "Communicating under shifting priorities: clarity down, brevity up",
-      "dek": "When plans are moving and stakes are high, leaders must decide what to give their team and what to give executives.",
-      "scenario": "A product organization at a large company has just finished annual planning, and two of its biggest bets are already being questioned. The director has to tell her team what is changing and also brief senior executives who want a fast answer.",
+      "title": "Clarity first, or a full management toolkit?",
+      "dek": "When priorities keep shifting, should a leader concentrate on giving the team clarity, or work through a broader self-assessment of management skills?",
+      "setting": "b2b-saas",
+      "scenario": "A design manager at a B2B software company is leading a team on an admin console permissions redesign while the roadmap, org chart and tooling all shift in the same quarter. She has to decide whether to spend her limited time writing down what the team is and isn't doing this quarter, or to audit her own management gaps in areas like coaching, strategy and delegation.",
       "relation": "emphasis",
       "positions": [
         {
-          "label": "Give the team clarity",
-          "summary": "The podcast frames clarity as the main thing a leader owes a team when many things change at once. The hosts discuss this against the backdrop of annual planning season.",
+          "label": "Clarity is the core debt",
+          "summary": "Two product leadership voices, reflecting on the end of annual planning, name one thing leaders owe their teams amid constant change: clarity. The implication is that other skills matter less if people can't tell where they stand.",
           "outlets": [
             "Product Talk"
           ]
         },
         {
-          "label": "Keep executive messages tight",
-          "summary": "The newsletter piece is about communicating with executives in high-stakes situations. Its title points to a short, well-prepared message rather than a long walkthrough.",
+          "label": "Assess the whole skill set",
+          "summary": "This piece offers a nine-sentence framework for judging a manager's skills, strategies and outlook. It treats good management as a set of abilities to check against, not a single obligation.",
           "outlets": [
             "Lenny's Newsletter"
           ]
         }
       ],
-      "context": "Both pieces appeared on the same day and deal with communication when conditions are unstable. One looks downward at the team, the other upward at executives. Together they suggest the same leader may need two different approaches in the same week.",
+      "context": "Both pieces appeared within about a week of each other, at the point in the year when many teams finish planning and managers face the next round of changes. One answers what leaders owe their teams. The other answers how to tell whether you are managing well. They address different questions, so they do not conflict.",
       "steps": [
         {
-          "label": "Name what's settled",
-          "text": "Before any meeting, write down what has been decided, what is still open, and what the team can act on now."
+          "label": "Write the clarity brief",
+          "text": "Before the next planning cycle ends, put in writing what your team is focused on, what it is dropping, and what is still undecided."
         },
         {
-          "label": "Draft the short version",
-          "text": "Prepare an executive message that states the situation, your recommendation, and the decision you need, in a form that can be read quickly."
+          "label": "Then audit yourself",
+          "text": "Use a broader framework such as the Management Prism to find which skills you are neglecting once the team knows where it stands."
         },
         {
-          "label": "Check for consistency",
-          "text": "Compare the team message and the executive message to confirm they describe the same situation, even though their length and detail differ."
+          "label": "Recheck after changes",
+          "text": "When priorities move again, revisit the written brief first and reserve the wider assessment for a calmer point."
         }
       ],
-      "caveat": "The excerpts are brief, so they don't show the specific techniques either source recommends or how to handle a conflict between what executives want and what the team needs.",
+      "caveat": "The two sources were never set against each other and answer different questions, and the framework's actual nine statements aren't visible here, so how it treats clarity is unknown.",
       "sources": [
         {
           "outlet": "Product Talk",
@@ -215,74 +149,69 @@
         },
         {
           "outlet": "Lenny's Newsletter",
-          "title": "Be brief. Be brilliant. Be gone.",
-          "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
-          "date": "2026-12-01"
+          "title": "The management training you never got",
+          "url": "https://www.lennysnewsletter.com/p/the-management-training-you-never",
+          "date": "2026-12-08"
         }
       ],
       "questionId": "new"
     },
     {
-      "id": "tooling-mxe0qtjw",
-      "category": "tooling",
-      "categoryLabel": "Tooling and AI",
-      "title": "Delegate by verifiability or by accountability?",
-      "dek": "Teams must decide whether AI's reach in design work should follow how easily its output can be checked, or how much someone must answer for the result.",
-      "scenario": "A design org at a large retailer is deciding which parts of its research-to-prototype process AI can own. One group wants to hand over anything with a checkable output, while legal and product leads want a named person signing off on anything that touches customer money or health.",
+      "id": "systems-mxoic77m",
+      "category": "systems",
+      "categoryLabel": "Design systems",
+      "title": "Keeping design systems intact under AI agents",
+      "dek": "Teams must decide whether to fix the documentation agents read, or to check the code agents produce, or to do both.",
+      "setting": "manufacturing",
+      "scenario": "A design system lead at a manufacturer maintains the component library behind the supplier onboarding portal and the master data request forms. Engineers now let coding agents build new screens from the docs, and the lead has to decide whether to rewrite the pages or audit the output first.",
       "relation": "emphasis",
       "positions": [
         {
-          "label": "Hand over what's checkable",
-          "summary": "Nielsen argues AI gets good at UX tasks in order of how cheaply their results can be verified, and hard-to-verify work follows later rather than never. He expects people to be left with deciding what is worth doing and aligning the team.",
+          "label": "Fix the docs first",
+          "summary": "Agents behave differently from human readers, and a large set of test runs shows where they fail on documentation pages. The changes that matter are on the page itself, so the docs are where to start.",
           "outlets": [
-            "UX Tigers (Jakob Nielsen)"
+            "Smashing Magazine"
           ]
         },
         {
-          "label": "Keep a human to answer",
-          "summary": "The UX Collective piece reports that people accept AI drafting and flagging but pull back when it decides something with real consequences. It says the human in the loop is there so that someone can be held responsible, whatever the AI can do.",
+          "label": "Guard the generated output",
+          "summary": "Generated code can look correct while losing the links to the system's components that keep it maintainable. The work is making sure the agent uses components as intended, so drift gets caught in the output.",
           "outlets": [
-            "UX Collective"
+            "Figma Blog"
           ]
         }
       ],
-      "context": "Both pieces end up with people keeping the final call, but they get there by different routes: one by forecasting capability, the other by describing what users and organizations expect. A related roundup describes designers using AI to sketch early options and then finishing by hand, which is one working pattern for dividing the work.",
+      "context": "Design system documentation was written for people browsing and skimming, and agents now read it as input for generating production code. Two failure points follow: the agent may misread the docs, or it may produce code that looks right but quietly breaks from the system. The two articles address these two points from different directions.",
       "steps": [
         {
-          "label": "Sort by two axes",
-          "text": "List your recurring design tasks and mark each by how cheaply its output can be checked and how serious the consequences are if it's wrong."
+          "label": "Sample agent runs",
+          "text": "Have an agent build a few real screens, such as a supplier intake form, from your current docs and note where it goes wrong."
         },
         {
-          "label": "Name an owner",
-          "text": "For every task where AI contributes to a consequential decision, assign a specific person who is accountable for the outcome."
+          "label": "Revise failing pages",
+          "text": "Rewrite the documentation pages the agent misread, working from the failures you saw rather than a general style guide."
         },
         {
-          "label": "Pilot early-stage work",
-          "text": "Start by letting AI generate early options in low-stakes stages, with humans refining and finalizing, and review what that changes."
+          "label": "Review for drift",
+          "text": "Check the generated code for components that are rebuilt by hand or disconnected from the library, even when the screen looks correct."
         }
       ],
-      "caveat": "These excerpts offer a forecast and one reported study, and say little about how teams actually divide work in practice or what happens when the verifiable and the accountable parts of a task don't line up.",
+      "caveat": "The Figma piece comes from a design tool vendor with a stake in how agents use components, and the Smashing evidence is one author's runs, so neither has been tested against the other.",
       "sources": [
         {
-          "outlet": "UX Tigers (Jakob Nielsen)",
-          "title": "What UX Tasks Will AI Be Able to Do, and When?",
-          "url": "https://www.uxtigers.com/post/ai-ux-progress-rate",
-          "date": "2026-11-25"
+          "outlet": "Smashing Magazine",
+          "title": "How To Make Your Design System Documentation AI-Ready",
+          "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
+          "date": "2026-12-08"
         },
         {
-          "outlet": "UX Collective",
-          "title": "We trust AI now. We just want someone to blame when it’s wrong.",
-          "url": "https://uxdesign.cc/we-trust-ai-now-we-just-want-someone-to-blame-when-its-wrong-862ee52597a8?source=rss----138adf9c44c---4",
+          "outlet": "Figma Blog",
+          "title": "How to prevent drift in your design system",
+          "url": "https://www.figma.com/blog/how-to-prevent-drift-in-your-design-system/",
           "date": "2026-12-03"
-        },
-        {
-          "outlet": "UX Tigers (Jakob Nielsen)",
-          "title": "UX Roundup: AI Findings Outdated | AI Video Progress | Content Factories | Plain Language | AI Field Research | End of Specialization | AI Sketching | Icon Labels | Rising Expectations | AI Delegation",
-          "url": "https://www.uxtigers.com/post/ux-roundup-20261130",
-          "date": "2026-11-30"
         }
       ],
-      "questionId": "delegate-to-ai"
+      "questionId": "systems-for-ai"
     }
   ]
 }
