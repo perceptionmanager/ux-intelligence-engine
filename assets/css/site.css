@@ -42,13 +42,11 @@
 
   .pg-briefing .card-actions { margin-top: var(--pm-space-8) }
   .pg-briefing .detail { margin-top: var(--pm-space-6); padding-top: var(--pm-space-6); border-top: 1px solid var(--pm-color-border-subtle); display: grid; gap: var(--pm-space-6); max-width: 76ch }
-  .pg-briefing .detail h4 { font-family: var(--pm-font-family-display); font-weight: var(--pm-font-weight-regular); font-size: var(--pm-type-heading-sm-size); margin: 0 0 var(--pm-space-2) }
-  .pg-briefing .detail p { margin: 0; color: var(--pm-color-text-secondary); line-height: var(--pm-font-line-height-relaxed) }
   .pg-briefing .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--pm-space-3); counter-reset: s }
   .pg-briefing .steps li { counter-increment: s; display: grid; grid-template-columns: var(--pm-space-8) 1fr; gap: var(--pm-space-3); color: var(--pm-color-text-secondary); line-height: var(--pm-font-line-height-relaxed) }
   .pg-briefing .steps li::before { content: counter(s); font-family: var(--pm-font-family-display); color: var(--pm-color-text-accent); font-size: var(--pm-type-body-lg-size); line-height: var(--pm-font-line-height-snug) }
   .pg-briefing .steps strong { color: var(--pm-color-text-primary); font-weight: var(--pm-font-weight-semibold) }
-  .pg-briefing .caveat { font-size: var(--pm-type-small-size); color: var(--pm-color-text-tertiary) }
+  .pg-briefing .caveat { font-size: var(--pm-type-small-size); color: var(--pm-color-text-secondary) }
 
   .pg-briefing .sources { margin-top: var(--pm-space-8); padding-top: var(--pm-space-5); border-top: 1px solid var(--pm-color-border-subtle) }
   .pg-briefing .sources-head { margin: 0 0 var(--pm-space-3); font-size: var(--pm-type-small-size); color: var(--pm-color-text-tertiary) }
@@ -58,10 +56,7 @@
   .pg-briefing .sources a:hover { text-decoration-color: var(--pm-color-accent-secondary) }
   .pg-briefing .src-meta { color: var(--pm-color-text-tertiary) }
 
-  /* empty / error states */
-  .pg-briefing .notice { background: var(--pm-color-surface-card); border: 1px solid var(--pm-color-border-subtle); border-radius: var(--pm-radius-lg); padding: var(--pm-space-8); color: var(--pm-color-text-secondary) }
-  .pg-briefing .notice h2 { font-size: var(--pm-type-heading-sm-size); color: var(--pm-color-text-primary); margin-bottom: var(--pm-space-2) }
-  .pg-briefing .notice p { margin: 0; line-height: var(--pm-font-line-height-relaxed) }
+  /* empty and error states are the design system's .pm-empty */
 
   /* ---- "How this is made" and "Sources": the case study split layout, shared .pm-step components ---- */
   .pg-briefing .source-list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--pm-space-2) }
