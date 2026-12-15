@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:47:58.952Z",
+  "generatedAt": "2026-12-15T09:37:01.098Z",
   "timeZone": "America/Chicago",
   "questions": [
     {
@@ -229,6 +229,23 @@
           "questionId": "delegate-to-ai",
           "title": "Delegate by verifiability or by accountability?",
           "category": "tooling"
+        }
+      ]
+    },
+    {
+      "week": "2026-12-14",
+      "run": true,
+      "generatedAt": "2026-12-15T09:37:01.063Z",
+      "briefings": [
+        {
+          "questionId": "new",
+          "title": "Clarity first, or a full management toolkit?",
+          "category": "leadership"
+        },
+        {
+          "questionId": "systems-for-ai",
+          "title": "Keeping design systems intact under AI agents",
+          "category": "systems"
         }
       ]
     }
