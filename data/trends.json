@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:37:01.098Z",
+  "generatedAt": "2026-12-28T22:03:14.248Z",
   "timeZone": "America/Chicago",
   "questions": [
     {
@@ -246,6 +246,28 @@
           "questionId": "systems-for-ai",
           "title": "Keeping design systems intact under AI agents",
           "category": "systems"
+        }
+      ]
+    },
+    {
+      "week": "2026-12-21",
+      "run": false,
+      "briefings": []
+    },
+    {
+      "week": "2026-12-28",
+      "run": true,
+      "generatedAt": "2026-12-28T22:03:14.219Z",
+      "briefings": [
+        {
+          "questionId": "designer-role",
+          "title": "What designers sell when clients prototype too",
+          "category": "leadership"
+        },
+        {
+          "questionId": "new",
+          "title": "Opus 5.6 for UI work: taste or settings?",
+          "category": "tooling"
         }
       ]
     }

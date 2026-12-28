@@ -1,0 +1,240 @@
+{
+  "status": "ok",
+  "generatedAt": "2026-12-28T22:03:14.219Z",
+  "model": "claude-sonnet-5-5",
+  "lookbackDays": 14,
+  "articlesScanned": 45,
+  "feeds": [
+    {
+      "name": "NN/g",
+      "site": "https://www.nngroup.com",
+      "ok": true,
+      "articles": 2
+    },
+    {
+      "name": "UX Tigers (Jakob Nielsen)",
+      "site": "https://www.uxtigers.com",
+      "ok": true,
+      "articles": 5
+    },
+    {
+      "name": "Smashing Magazine",
+      "site": "https://www.smashingmagazine.com",
+      "ok": true,
+      "articles": 3
+    },
+    {
+      "name": "UX Collective",
+      "site": "https://uxdesign.cc",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "A List Apart",
+      "site": "https://alistapart.com",
+      "ok": true,
+      "articles": 0
+    },
+    {
+      "name": "Lenny's Newsletter",
+      "site": "https://www.lennysnewsletter.com",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "Product Talk",
+      "site": "https://www.producttalk.org",
+      "ok": true,
+      "articles": 3
+    },
+    {
+      "name": "SVPG",
+      "site": "https://www.svpg.com",
+      "ok": true,
+      "articles": 1
+    },
+    {
+      "name": "MeasuringU",
+      "site": "https://measuringu.com",
+      "ok": false,
+      "articles": 0,
+      "error": "HTTP 403"
+    },
+    {
+      "name": "Rosenfeld Media",
+      "site": "https://rosenfeldmedia.com",
+      "ok": true,
+      "articles": 1
+    },
+    {
+      "name": "UXmatters",
+      "site": "https://www.uxmatters.com",
+      "ok": true,
+      "articles": 0
+    },
+    {
+      "name": "Brad Frost",
+      "site": "https://bradfrost.com",
+      "ok": true,
+      "articles": 1
+    },
+    {
+      "name": "Figma Blog",
+      "site": "https://www.figma.com/blog",
+      "ok": true,
+      "articles": 5
+    },
+    {
+      "name": "UX Planet",
+      "site": "https://uxplanet.org",
+      "ok": true,
+      "articles": 8
+    },
+    {
+      "name": "Prototypr",
+      "site": "https://blog.prototypr.io",
+      "ok": true,
+      "articles": 0
+    }
+  ],
+  "briefings": [
+    {
+      "id": "leadership-my7tpytr",
+      "category": "leadership",
+      "categoryLabel": "Design leadership",
+      "title": "What designers sell when clients prototype too",
+      "dek": "Designers must decide whether their value is the judgment that improves AI output or the ability to build and ship in code.",
+      "setting": "airline-ops",
+      "scenario": "An operations manager at an airline generates a working crew-reassignment screen for irregular operations recovery using the same AI model the designer uses, then asks why a designer is still needed. The designer has to decide whether to offer refinement of that prototype or to build and ship the recovery tool in code themselves.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Judgment makes it good",
+          "summary": "A client can get a competent prototype from the same models for free. The designer's worth lies in the extra, human-driven effort that turns it into something good, and designers should either deliver that or step aside.",
+          "outlets": [
+            "UX Collective"
+          ]
+        },
+        {
+          "label": "Designers build and ship",
+          "summary": "With AI helping them write code, designers can take products from idea to release themselves, so the traditional handoff to engineers stops being the main model. The designer's role grows to cover implementation.",
+          "outlets": [
+            "Rosenfeld Media"
+          ]
+        }
+      ],
+      "context": "Prototype generation is now available to non-designers, and clients are starting to ask openly what they are paying for. One year-end retrospective frames the moment as a rethink of what designers do, noting a renewed interest in craft and a shifting job market. The two sources here answer differently: sharpen the quality of what gets made, or own more of the making.",
+      "steps": [
+        {
+          "label": "Audit your edge",
+          "text": "List the decisions on your last project that a client's AI-generated prototype would not have gotten right without you."
+        },
+        {
+          "label": "Test the code path",
+          "text": "Pick one low-risk screen, such as a catering or onboard-service form, and build it in code with AI to see what you can ship alone."
+        },
+        {
+          "label": "Reframe the offer",
+          "text": "Start client conversations from their own prototype and describe your work as taking it from competent to dependable under real operating pressure."
+        }
+      ],
+      "caveat": "The first source rests on one designer's exchange with one client, and the second is a publisher's promotion for a book that argues for the approach it sells.",
+      "sources": [
+        {
+          "outlet": "UX Collective",
+          "title": "Human-led is a losing brand",
+          "url": "https://uxdesign.cc/human-led-is-a-losing-brand-85f27e10cbf8?source=rss----138adf9c44c---4",
+          "date": "2026-12-25"
+        },
+        {
+          "outlet": "UX Collective",
+          "title": "The year AI made us rethink what designers actually do",
+          "url": "https://uxdesign.cc/design-wrapped-2026-the-year-ai-made-us-rethink-what-designers-actually-do-90dae56edefe?source=rss----138adf9c44c---4",
+          "date": "2026-12-23"
+        },
+        {
+          "outlet": "Lenny's Newsletter",
+          "title": "🧠 Community Wisdom: Taming AI-generated sprawl, dealing with AI career anxiety, breaking into PM from a non-PM role, drawing the line on business-built tools, and more",
+          "url": "https://www.lennysnewsletter.com/p/community-wisdom-taming-ai-generated",
+          "date": "2026-12-19"
+        },
+        {
+          "outlet": "Rosenfeld Media",
+          "title": "Read the first chapter of Product Design Engineering by David Siren Eisner",
+          "url": "https://rosenfeldmedia.com/read-the-first-chapter-of-product-design-engineering-by-david-siren-eisner/",
+          "date": "2026-12-28"
+        }
+      ],
+      "questionId": "designer-role"
+    },
+    {
+      "id": "tooling-my7tpxu1",
+      "category": "tooling",
+      "categoryLabel": "Tooling and AI",
+      "title": "Opus 5.6 for UI work: taste or settings?",
+      "dek": "Before adopting Opus 5.6 for interface work, teams must decide whether weak visual judgment is a fixed limit or something they can tune around.",
+      "setting": "retail-bank",
+      "scenario": "A senior product designer at a retail bank wants Opus 5.6 to draft screens for a loan application flow and a fraud alert review queue. She has to decide whether to trust its first-pass layouts or keep it to generating front-end code from designs her team has already approved.",
+      "relation": "emphasis",
+      "positions": [
+        {
+          "label": "Capable but tasteless",
+          "summary": "One review separates what the models do well from where both Opus and Sonnet show poor design judgment. This points to a limit in taste that a designer has to correct.",
+          "outlets": [
+            "Lenny's Newsletter"
+          ]
+        },
+        {
+          "label": "Effort setting matters",
+          "summary": "Another writer tests UI output at each effort level, which treats design quality as partly a matter of configuration. The excerpt gives no result, so the idea is to compare settings before judging the model.",
+          "outlets": [
+            "UX Planet"
+          ]
+        }
+      ],
+      "context": "Opus 5.6 was released in late December 2026 and drew quick attention from product and design people. Several write-ups appeared within days, mostly hands-on impressions rather than controlled comparisons. The question is whether visual judgment is the weak point or whether results depend on how the model is run.",
+      "steps": [
+        {
+          "label": "Run a side test",
+          "text": "Give the model one real bank screen brief at several effort levels and compare the outputs side by side."
+        },
+        {
+          "label": "Score against standards",
+          "text": "Check each result against your design system, accessibility rules and the clarity needs of high-stakes flows like fraud alerts."
+        },
+        {
+          "label": "Set a role",
+          "text": "Decide whether the model drafts layouts for review or only implements designs that a designer has already settled."
+        }
+      ],
+      "caveat": "These are individual hands-on write-ups that were never tested against each other, so none of them shows how the model behaves in a regulated banking context.",
+      "sources": [
+        {
+          "outlet": "Lenny's Newsletter",
+          "title": "My honest Opus 5.6 and Sonnet 5.6 review",
+          "url": "https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas",
+          "date": "2026-12-21"
+        },
+        {
+          "outlet": "UX Planet",
+          "title": "I Tested Opus 5.6 at Every Effort Level for UI Design",
+          "url": "https://uxplanet.org/i-tested-opus-5-6-at-every-effort-level-for-ui-design-a59e602f76a4?source=rss----819cc2aaeee0---4",
+          "date": "2026-12-25"
+        },
+        {
+          "outlet": "UX Planet",
+          "title": "I Tested Opus 5.6. What You Need to Know.",
+          "url": "https://uxplanet.org/i-tested-opus-5-6-what-you-need-to-know-b970de348650?source=rss----819cc2aaeee0---4",
+          "date": "2026-12-23"
+        },
+        {
+          "outlet": "UX Planet",
+          "title": "Opus 5.6 for UI Design",
+          "url": "https://uxplanet.org/opus-5-6-for-ui-design-36c8bbf8a13b?source=rss----819cc2aaeee0---4",
+          "date": "2026-12-22"
+        }
+      ],
+      "questionId": "new"
+    }
+  ]
+}
